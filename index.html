@@ -108,7 +108,6 @@
   <div class="container">
     <div id="reminderBanner" class="banner"></div>
 
-    <!-- تسجيل الدخول -->
     <section id="loginView" class="card" style="max-width:480px;margin:30px auto;">
       <h3 id="t_login" style="margin-top:0;">تسجيل الدخول — One Hour Bakery LLC.SP</h3>
       <div style="display:grid;gap:10px;">
@@ -127,7 +126,6 @@
     </section>
 
     <div id="appView" style="display:none;">
-      <!-- العدادات -->
       <div class="kpis admin-only">
         <div class="kpi"><span data-i18n="kpi_staff">إجمالي الموظفين</span><b id="kpiStaff">0</b></div>
         <div class="kpi"><span data-i18n="kpi_staff_pdf">ملفات PDF الموظفين</span><b id="kpiStaffPdf">0</b></div>
@@ -137,7 +135,6 @@
         <div class="kpi alert"><span data-i18n="kpi_alerts">تنبيهات نقص/انتهاء</span><b id="kpiAlerts">0</b></div>
       </div>
 
-      <!-- بطاقة الوردية والحضور والانصراف للموظف -->
       <section class="card" id="staffShiftCard" style="display:none;">
         <div class="row" style="justify-content:space-between;margin:0;">
           <div id="staffShiftInfo">-</div>
@@ -148,7 +145,6 @@
         </div>
       </section>
 
-      <!-- التبويبات -->
       <div class="tabs">
         <button class="tab" data-tab="barista" onclick="openProtectedTab('barista')">الباريستا</button>
         <button class="tab" data-tab="bakery" onclick="openProtectedTab('bakery')">المخبز</button>
@@ -166,12 +162,10 @@
         <button class="tab admin-only" data-tab="settings" onclick="openProtectedTab('settings')">الإعدادات والتحديثات</button>
       </div>
 
-      <!-- أقسام الجرد والهدر -->
       <section class="card" data-view="barista"><h3>Barista</h3><div id="dept_barista"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('barista')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('barista','الباريستا')">طلب نواقص واتساب (0589030148)</button></div></section>
       <section class="card" data-view="bakery"><h3>Bakery</h3><div id="dept_bakery"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('bakery')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('bakery','المخبز')">طلب نواقص واتساب (0589030148)</button></div></section>
       <section class="card" data-view="kitchen"><h3>Kitchen</h3><div id="dept_kitchen"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('kitchen')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('kitchen','المطبخ')">طلب نواقص واتساب (0589030148)</button></div></section>
 
-      <!-- طلب الخامات الناقصة -->
       <section class="card" data-view="shortages">
         <h3 id="t_shortages_title">طلب الخامات الناقصة</h3>
         <div class="row">
@@ -191,13 +185,11 @@
         <div id="shortagesTable"></div>
       </section>
 
-      <!-- قائمة المنيو والمكونات -->
       <section class="card" data-view="menu_items">
         <h3 id="t_menu_title">قائمة المنيو والمكونات</h3>
         <div id="menuItemsTable"></div>
       </section>
 
-      <!-- إدارة الخامات -->
       <section class="card admin-only" data-view="items_admin">
         <h3>إدارة قائمة الخامات والحد الأدنى</h3>
         <div class="row">
@@ -210,7 +202,6 @@
         <div id="catalogList"></div>
       </section>
 
-      <!-- جدول العمل اليومي + الحضور والانصراف -->
       <section class="card admin-only" data-view="shifts">
         <h3 id="t_shifts_title">جدول عمل الموظفين اليومي</h3>
         <div class="row">
@@ -232,7 +223,6 @@
         <div id="attendanceTable"></div>
       </section>
 
-      <!-- ملفات الموظفين PDF -->
       <section class="card admin-only" data-view="staff_docs">
         <h3>ملفات الموظفين (PDF) — أيقونة وصورة وPIN فردي</h3>
         <div class="row">
@@ -244,7 +234,6 @@
         <div id="staffTiles" class="staff-grid"></div>
       </section>
 
-      <!-- مستندات الشركة PDF -->
       <section class="card admin-only" data-view="company_docs">
         <h3>مستندات الشركة (صفحة مستقلة — PDF)</h3>
         <div class="row">
@@ -262,7 +251,6 @@
         <div id="companyDocsTable"></div>
       </section>
 
-      <!-- المصاريف -->
       <section class="card admin-only" data-view="expenses">
         <h3>إدارة المصاريف (إدخال حر من المسؤول بدون أرقام جاهزة)</h3>
         <div class="grid2">
@@ -290,7 +278,6 @@
         </div>
       </section>
 
-      <!-- الرواتب (قائمة موحدة لجميع الموظفين) -->
       <section class="card admin-only" data-view="payroll">
         <h3>حاسبة الرواتب الموحدة لجميع الموظفين</h3>
         <div class="row">
@@ -301,7 +288,6 @@
         <div id="payrollTable"></div>
       </section>
 
-      <!-- الإغلاق -->
       <section class="card admin-only" data-view="closing">
         <h3>الإغلاق اليومي والشهري والسنوي</h3>
         <div class="row">
@@ -316,7 +302,6 @@
         <div id="closingTable"></div>
       </section>
 
-      <!-- المساعد الذكي AI -->
       <section class="card admin-only" data-view="ai_assistant">
         <h3>المساعد الذكي الداخلي للتشغيل والتحديث المستمر</h3>
         <div class="row">
@@ -337,7 +322,6 @@
         <div id="aiChatOut" class="ai-box" style="display:none;"></div>
       </section>
 
-      <!-- الإعدادات والتحديث المستمر -->
       <section class="card admin-only" data-view="settings">
         <h3 id="t_settings_title">الإعدادات والتحديثات</h3>
         <div class="grid2">
@@ -390,7 +374,6 @@
     </div>
   </div>
 
-  <!-- نافذة الموظف الفردية -->
   <div id="staffModal" class="modal" onclick="if(event.target===this)closeStaffModal()">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -422,10 +405,31 @@
   </div>
 
   <script>
-
     if (typeof structuredClone === 'undefined') { window.structuredClone = (o) => JSON.parse(JSON.stringify(o)); }
 
-    const MENU_ITEMS = [{"name": "Egg & Avocado Sandwich", "ingredients": "Brown toast, butter, avocado, egg, salad dressing", "source": "From menu"}, {"name": "Egg & Bacon Sandwich", "ingredients": "Wheat toast, butter, beef, bacon, tomato, lettuce, egg, salad dressing", "source": "From menu"}, {"name": "Cucumber & Egg Sandwich", "ingredients": "Wheat toast, butter, cucumber, egg, salad dressing", "source": "From menu"}, {"name": "Cheese & Beef Bacon Croissant", "ingredients": "Beef bacon, croissant, butter, lettuce, sliced cheese", "source": "From menu"}, {"name": "Egg, Lettuce & Cheese Croissant", "ingredients": "Croissant, egg, cheese, lettuce, butter", "source": "From menu"}, {"name": "Beef Burger", "ingredients": "Fresh beef, burger bun, butter, cheese, lettuce", "source": "From menu"}, {"name": "Chicken Burger", "ingredients": "Fresh chicken, burger bun, butter, lettuce, cheese", "source": "From menu"}, {"name": "Apple & Cucumber Salad", "ingredients": "Apple, cucumber, light dressing", "source": "From description"}, {"name": "Creamy Mushroom & Soft Egg Toast", "ingredients": "Toast, mushroom, cream, egg", "source": "Estimated"}, {"name": "Ham & Soft Egg Croissant Plate", "ingredients": "Croissant, ham, egg", "source": "Estimated"}, {"name": "Tuna & Avocado Toast with Egg", "ingredients": "Toast, tuna, avocado, egg", "source": "Estimated"}, {"name": "Classic Croissant Breakfast Plate", "ingredients": "Croissant, (other ingredients unspecified)", "source": "Estimated"}, {"name": "Open Avocado & Blueberry Toast", "ingredients": "Toast, avocado, blueberry", "source": "Estimated"}, {"name": "Light Tuna Plate", "ingredients": "Tuna, (other ingredients unspecified)", "source": "Estimated"}, {"name": "Italian Basil Pizza", "ingredients": "Dough, tomato sauce, mozzarella, basil", "source": "Estimated"}, {"name": "Beef, Bacon & Tomato Pizza", "ingredients": "Dough, tomato sauce, mozzarella, beef, bacon, tomato", "source": "Estimated"}, {"name": "Pineapple Pizza", "ingredients": "Dough, tomato sauce, mozzarella, pineapple", "source": "Estimated"}, {"name": "Onion, Mushroom & Cheese Pizza", "ingredients": "Dough, tomato sauce, mozzarella, onion, mushroom", "source": "Estimated"}, {"name": "Egg, Tomato & Cheese Croissant", "ingredients": "Croissant, egg, tomato, cheese", "source": "Estimated"}, {"name": "Creamy Chicken & Mushroom Pasta", "ingredients": "Pasta, chicken, mushroom, cream", "source": "Estimated"}];
+    const MENU_ITEMS = [
+      {"name": "Egg & Avocado Sandwich", "ingredients": "Brown toast, butter, avocado, egg, salad dressing", "source": "From menu"},
+      {"name": "Egg & Bacon Sandwich", "ingredients": "Wheat toast, butter, beef, bacon, tomato, lettuce, egg, salad dressing", "source": "From menu"},
+      {"name": "Cucumber & Egg Sandwich", "ingredients": "Wheat toast, butter, cucumber, egg, salad dressing", "source": "From menu"},
+      {"name": "Cheese & Beef Bacon Croissant", "ingredients": "Beef bacon, croissant, butter, lettuce, sliced cheese", "source": "From menu"},
+      {"name": "Egg, Lettuce & Cheese Croissant", "ingredients": "Croissant, egg, cheese, lettuce, butter", "source": "From menu"},
+      {"name": "Beef Burger", "ingredients": "Fresh beef, burger bun, butter, cheese, lettuce", "source": "From menu"},
+      {"name": "Chicken Burger", "ingredients": "Fresh chicken, burger bun, butter, lettuce, cheese", "source": "From menu"},
+      {"name": "Apple & Cucumber Salad", "ingredients": "Apple, cucumber, light dressing", "source": "From description"},
+      {"name": "Creamy Mushroom & Soft Egg Toast", "ingredients": "Toast, mushroom, cream, egg", "source": "Estimated"},
+      {"name": "Ham & Soft Egg Croissant Plate", "ingredients": "Croissant, ham, egg", "source": "Estimated"},
+      {"name": "Tuna & Avocado Toast with Egg", "ingredients": "Toast, tuna, avocado, egg", "source": "Estimated"},
+      {"name": "Classic Croissant Breakfast Plate", "ingredients": "Croissant, (other ingredients unspecified)", "source": "Estimated"},
+      {"name": "Open Avocado & Blueberry Toast", "ingredients": "Toast, avocado, blueberry", "source": "Estimated"},
+      {"name": "Light Tuna Plate", "ingredients": "Tuna, (other ingredients unspecified)", "source": "Estimated"},
+      {"name": "Italian Basil Pizza", "ingredients": "Dough, tomato sauce, mozzarella, basil", "source": "Estimated"},
+      {"name": "Beef, Bacon & Tomato Pizza", "ingredients": "Dough, tomato sauce, mozzarella, beef, bacon, tomato", "source": "Estimated"},
+      {"name": "Pineapple Pizza", "ingredients": "Dough, tomato sauce, mozzarella, pineapple", "source": "Estimated"},
+      {"name": "Onion, Mushroom & Cheese Pizza", "ingredients": "Dough, tomato sauce, mozzarella, onion, mushroom", "source": "Estimated"},
+      {"name": "Egg, Tomato & Cheese Croissant", "ingredients": "Croissant, egg, tomato, cheese", "source": "Estimated"},
+      {"name": "Creamy Chicken & Mushroom Pasta", "ingredients": "Pasta, chicken, mushroom, cream", "source": "Estimated"}
+    ];
+
     const ITEM_TRANSLATIONS = {
       "Espresso Coffee Beans": { ar: "حبوب قهوة إسبرسو", de: "Espresso-Bohnen", ru: "Зерна эспрессо" },
       "V60 Coffee Beans": { ar: "حبوب قهوة V60", de: "V60-Kaffeebohnen", ru: "Зерна V60" },
@@ -490,6 +494,7 @@
       "Dark Chocolate": { ar: "شوكولاتة داكنة", de: "Zartbitterschokolade", ru: "Темный шоколад" },
       "Milk Chocolate": { ar: "شوكولاتة بالحليب", de: "Vollmilchschokolade", ru: "Молочный шоколад" }
     };
+
     const UNIT_I18N = {
       kg: { ar: "كجم", en: "kg", de: "kg", ru: "кг" },
       L:  { ar: "لتر", en: "L",  de: "L",  ru: "л" },
@@ -498,6 +503,7 @@
       bottle:{ar:"زجاجة",en:"bottle",de:"Flasche",ru:"бут" },
       bunch:{ar:"ربطة",en:"bunch",de:"Bund",ru:"пучок" }
     };
+
     function trItem(name){
       const lang = cfg.lang || 'ar';
       if(lang === 'en') return name;
@@ -509,12 +515,14 @@
       const m = UNIT_I18N[u];
       return (m && m[lang]) ? m[lang] : (u || '-');
     }
+
     const I18N = {
       ar:{dir:'rtl',sub:'الشارقة',login:'تسجيل الدخول — One Hour Bakery LLC.SP',loginBtn:'دخول',checkIn:'تسجيل الحضور',checkOut:'تسجيل الانصراف',shifts:'جدول العمل اليومي',att:'سجل الحضور والانصراف',settings:'الإعدادات والتحديثات',shortages:'طلب الخامات الناقصة',menu:'قائمة المنيو والمكونات',kpi_staff:'إجمالي الموظفين',kpi_staff_pdf:'ملفات PDF الموظفين',kpi_company_pdf:'مستندات الشركة PDF',kpi_payroll:'إجمالي الرواتب (AED)',kpi_near:'الوثائق القريبة (30 يوم)',kpi_alerts:'تنبيهات نقص/انتهاء',tabs:{barista:'الباريستا',bakery:'المخبز',kitchen:'المطبخ',shortages:'طلب الخامات الناقصة',items_admin:'إدارة الخامات',menu_items:'قائمة المنيو',shifts:'جدول العمل اليومي',staff_docs:'ملفات الموظفين (PDF)',company_docs:'مستندات الشركة (PDF)',expenses:'المصاريف',payroll:'الرواتب',closing:'الإغلاق (يومي/شهري/سنوي)',ai_assistant:'المساعد الذكي AI',settings:'الإعدادات والتحديثات'}},
       en:{dir:'ltr',sub:'Sharjah',login:'Sign In — One Hour Bakery LLC.SP',loginBtn:'Login',checkIn:'Check In',checkOut:'Check Out',shifts:'Daily Work Schedule',att:'Attendance & Checkout Log',settings:'Settings & Updates',shortages:'Shortage Order',menu:'Menu & Ingredients',kpi_staff:'Total Staff',kpi_staff_pdf:'Staff PDFs',kpi_company_pdf:'Company PDFs',kpi_payroll:'Total Payroll (AED)',kpi_near:'Expiring (30d)',kpi_alerts:'Alerts',tabs:{barista:'Barista',bakery:'Bakery',kitchen:'Kitchen',shortages:'Shortages',items_admin:'Items Admin',menu_items:'Menu',shifts:'Shifts',staff_docs:'Staff PDFs',company_docs:'Company PDFs',expenses:'Expenses',payroll:'Payroll',closing:'Closing',ai_assistant:'AI Assistant',settings:'Settings'}},
       de:{dir:'ltr',sub:'Schardscha',login:'Anmelden — One Hour Bakery LLC.SP',loginBtn:'Login',checkIn:'Kommen',checkOut:'Gehen',shifts:'Tageseinsatzplan',att:'Anwesenheits- & Abmeldeprotokoll',settings:'Einstellungen & Updates',shortages:'Fehlbestand-Bestellung',menu:'Menü & Zutaten',kpi_staff:'Mitarbeiter',kpi_staff_pdf:'Mitarbeiter-PDFs',kpi_company_pdf:'Firmen-PDFs',kpi_payroll:'Löhne (AED)',kpi_near:'Bald fällig (30T)',kpi_alerts:'Warnungen',tabs:{barista:'Barista',bakery:'Bäckerei',kitchen:'Küche',shortages:'Fehlbestand',items_admin:'Artikel',menu_items:'Menü',shifts:'Schichten',staff_docs:'Mitarbeiter-PDF',company_docs:'Firmen-PDF',expenses:'Kosten',payroll:'Gehalt',closing:'Abschluss',ai_assistant:'KI-Assistent',settings:'Einstellungen'}},
       ru:{dir:'ltr',sub:'Шарджа',login:'Вход — One Hour Bakery LLC.SP',loginBtn:'Войти',checkIn:'Приход',checkOut:'Уход',shifts:'График работы',att:'Журнал прихода и ухода',settings:'Настройки и обновления',shortages:'Заказ остатков',menu:'Меню и ингредиенты',kpi_staff:'Сотрудники',kpi_staff_pdf:'PDF сотрудников',kpi_company_pdf:'PDF компании',kpi_payroll:'Зарплаты (AED)',kpi_near:'Истекают (30д)',kpi_alerts:'Оповещения',tabs:{barista:'Бариста',bakery:'Пекарня',kitchen:'Кухня',shortages:'Остатки',items_admin:'Товары',menu_items:'Меню',shifts:'Смены',staff_docs:'PDF персонала',company_docs:'PDF компании',expenses:'Расходы',payroll:'Зарплата',closing:'Закрытие',ai_assistant:'ИИ-помощник',settings:'Настройки'}}
     };
+
     const K = {
       cat:'ohb_cat_v45', counts:'ohb_cnt_v45', staff:'ohb_stf_v45', shortages:'ohb_sh_v45',
       expCats:'ohb_exp_cats_v45', exp:'ohb_exp_v45', pay:'ohb_pay_v45',
@@ -730,7 +738,6 @@
       }</tbody></table>`;
     }
 
-    // الجرد والهدر
     function renderAllDepts(){
       ['barista','bakery','kitchen'].forEach(dept=>{
         const rows=(catalog[dept]||[]).map(it=>{
@@ -767,15 +774,10 @@
         const order=Math.max(0,(+it.min||0)-(+c.close||0));
         return order>0?`- ${it.name}: مطلوب ${order} ${it.unit} (متبقي ${c.close})`:null;
       }).filter(Boolean);
-      const msg=`One Hour Bakery LLC.SP
-طلب نواقص — ${label}
-${lines.join('
-')||'لا توجد نواقص حالياً'}`;
+      const msg=`One Hour Bakery LLC.SP\nطلب نواقص — ${label}\n${lines.join('\n')||'لا توجد نواقص حالياً'}`;
       window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
     }
 
-    // طلب الخامات الناقصة الموحد
-    
     function getShortageSelectableItems(){
       const selDept = document.getElementById('shortageDept')?.value || 'all';
       const roleDept = ['barista','bakery','kitchen'].includes(currentUser?.role) ? currentUser.role : null;
@@ -849,17 +851,13 @@ ${lines.join('
           <td><span class="badge ${need>0?'red':'ok'}">${need}</span></td></tr>`;
       }).join('');
       document.getElementById('shortagesTable').innerHTML=`<table><thead><tr><th>Dept</th><th>Item</th><th>Unit</th><th>Min</th><th>Avail</th><th>Order</th></tr></thead><tbody>${rows}</tbody></table>`;
-    }</tbody></table>`;
     }
     function sendShortagesWhatsApp(){
       const filter=document.getElementById('shortageDept')?.value||'all';
       const lines=shortages.filter(i=>filter==='all'||i.dept===filter)
         .map(i=>({...i,need:Math.max(0,i.min-i.avail)})).filter(i=>i.need>0)
         .map(i=>`- [${i.dept}] ${i.name}: ${i.need} ${i.unit} (avail: ${i.avail})`);
-      const msg=`One Hour Bakery LLC.SP
-Shortage Order:
-${lines.join('
-')||'No shortages'}`;
+      const msg=`One Hour Bakery LLC.SP\nShortage Order:\n${lines.join('\n')||'No shortages'}`;
       window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
     }
 
@@ -873,7 +871,6 @@ ${lines.join('
       document.getElementById('catalogList').innerHTML=['barista','bakery','kitchen'].map(d=>`<h4>${lbl[d]}</h4><table><tbody>${(catalog[d]||[]).map((x,i)=>`<tr><td>${x.name}</td><td>${x.unit}</td><td>حد: ${x.min||0}</td><td><button class="danger" onclick="removeCatalogItem('${d}',${i})">حذف</button></td></tr>`).join('')}</tbody></table>`).join('');
     }
 
-    // الورديات والحضور والانصراف
     function renderShiftSelects(){
       document.getElementById('shiftStaff').innerHTML=staffList.map(s=>`<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
       document.getElementById('shiftDate').value=new Date().toISOString().slice(0,10);
@@ -899,18 +896,13 @@ ${lines.join('
     }
     function sendSingleShiftWA(i){
       const x=shifts[i];
-      const msg=`One Hour Bakery LLC.SP
-${x.name} — ${x.date}
-Shift: ${x.shiftType}${x.note?'
-Note: '+x.note:''}`;
+      const msg=`One Hour Bakery LLC.SP\n${x.name} — ${x.date}\nShift: ${x.shiftType}${x.note?'\nNote: '+x.note:''}`;
       window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
     }
     function sendDailyShiftSummaryWA(){
       const date=document.getElementById('shiftDate').value||new Date().toISOString().slice(0,10);
       const lines=shifts.filter(x=>x.date===date).map(x=>`- ${x.name} (${x.role}): ${x.shiftType}`);
-      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(date+'
-'+lines.join('
-'))}`,'_blank');
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(date+'\n'+lines.join('\n'))}`,'_blank');
     }
     function markAttendance(type){
       const now=new Date(), date=now.toISOString().slice(0,10), time=now.toLocaleTimeString();
@@ -931,7 +923,6 @@ Note: '+x.note:''}`;
       }</tbody></table>`:'<p>لا توجد سجلات حضور/انصراف بعد.</p>';
     }
 
-    // الموظفين وملفات PDF
     function isExp(s){ return s && new Date(s) < new Date(new Date().toDateString()); }
     function isNearExp(s){ if(!s) return false; const d=(new Date(s)-new Date(new Date().toDateString()))/86400000; return d>=0 && d<=30; }
     function staffIssues(id){
@@ -992,7 +983,6 @@ Note: '+x.note:''}`;
     async function previewPdf(id){ const r=(await allPdfs()).find(x=>x.id===id); if(r) window.open(URL.createObjectURL(new Blob([r.buffer],{type:'application/pdf'})),'_blank'); }
     async function removePdf(id){ await delPdf(id); await refreshPdfIndex(); }
 
-    // المصاريف والرواتب والإغلاق
     function normalizeExpCats(){
       if(Array.isArray(expCats)) return;
       const out=[];
@@ -1097,10 +1087,7 @@ Note: '+x.note:''}`;
     function sendPayrollWA(){
       const mDays=+document.getElementById('payBulkMonthDays')?.value||30;
       const lines=staffList.map(s=>`- ${s.name}: ${calcBulkPayrollNet(s.id)} AED`);
-      const msg=`One Hour Bakery LLC.SP
-ملخص الرواتب (${mDays} يوم):
-${lines.join('
-')}`;
+      const msg=`One Hour Bakery LLC.SP\nملخص الرواتب (${mDays} يوم):\n${lines.join('\n')}`;
       window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
     }
     function saveClosing(){
@@ -1118,14 +1105,10 @@ ${lines.join('
     function ohbSendSummaryWA(){
       const totalExp=expenses.reduce((a,b)=>a+(+b.amt||0),0);
       const totalSales=closings.reduce((a,b)=>a+(+b.total||0),0);
-      const msg=`One Hour Bakery LLC.SP
-إجمالي المبيعات: ${totalSales} AED
-إجمالي المصاريف: ${totalExp} AED
-الصافي: ${totalSales-totalExp} AED`;
+      const msg=`One Hour Bakery LLC.SP\nإجمالي المبيعات: ${totalSales} AED\nإجمالي المصاريف: ${totalExp} AED\nالصافي: ${totalSales-totalExp} AED`;
       window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
     }
 
-    // المساعد الذكي AI
     async function generateSmartAIReport(){
       const today = new Date();
       const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -1164,28 +1147,23 @@ ${lines.join('
         const k = e.kind || 'غير محدد';
         byKind[k] = (byKind[k] || 0) + (+e.amt || 0);
       });
-      const expBreakdown = Object.entries(byKind).map(([k, v]) => `  - ${k}: ${v} AED`).join('
-');
+      const expBreakdown = Object.entries(byKind).map(([k, v]) => `  - ${k}: ${v} AED`).join('\n');
 
       const report = [
         `📊 تقرير الذكاء الاصطناعي — One Hour Bakery LLC.SP (${today.toISOString().slice(0, 10)})`,
         ``,
         `1) النواقص (${shLines.length}):`,
-        shLines.length ? shLines.join('
-') : '• لا توجد نواقص مسجلة.',
+        shLines.length ? shLines.join('\n') : '• لا توجد نواقص مسجلة.',
         ``,
         `2) الهدر (${wasteLines.length}):`,
-        wasteLines.length ? wasteLines.join('
-') : '• لا يوجد هدر مسجل في الجرد.',
+        wasteLines.length ? wasteLines.join('\n') : '• لا يوجد هدر مسجل في الجرد.',
         ``,
         `3) المستندات القريبة من الانتهاء / المنتهية (${expiryLines.length}):`,
-        expiryLines.length ? expiryLines.join('
-') : '• لا توجد وثائق منتهية أو خلال 30 يوماً.',
+        expiryLines.length ? expiryLines.join('\n') : '• لا توجد وثائق منتهية أو خلال 30 يوماً.',
         ``,
         `4) المصاريف: إجمالي ${totalExp} AED`,
         expBreakdown || '  - لا توجد مصاريف مسجلة.'
-      ].join('
-');
+      ].join('\n');
 
       document.getElementById('aiReportBox').textContent = report;
     }
@@ -1200,15 +1178,8 @@ ${lines.join('
     function printAIReport(){
       const text = document.getElementById('aiReportBox').textContent || '';
       const w = window.open('', '_blank');
-      w.document.write(`<html dir="rtl"><body style="font-family:Tahoma,sans-serif;white-space:pre-line;padding:24px;line-height:1.8;">${text.replace(/</g,'&lt;')}
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-  </script>
-</body></html>`);
+      const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      w.document.write('<html dir="rtl"><body style="font-family:Tahoma,sans-serif;white-space:pre-line;padding:24px;line-height:1.8;">' + safe + '</body></html>');
       w.document.close();
       w.print();
     }
@@ -1245,6 +1216,15 @@ ${lines.join('
       document.getElementById('kpiAlerts').textContent=al;
       if((al>0||near>0)&&cfg.alExpiry) playAlertSound();
     }
+    function exportClosingCsv(){
+      const rows = [['Date','Cash','Card','Total']].concat(closings.map(c=>[c.date,c.cash,c.card,c.total]));
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ohb_closing_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
 
     window.addEventListener('error', (e) => {
       const b = document.getElementById('reminderBanner');
@@ -1256,22 +1236,7 @@ ${lines.join('
       const s=sessionStorage.getItem('ohb_user_v45');
       if(s) onLoginSuccess(JSON.parse(s));
     });
-  
-    
-    function exportClosingCsv(){
-      const rows = [['Date','Cash','Card','Total']].concat(closings.map(c=>[c.date,c.cash,c.card,c.total]));
-      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('
-');
-      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `ohb_closing_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-    }
-    
-    </script>
 
-  <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
