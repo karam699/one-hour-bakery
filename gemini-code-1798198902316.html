@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0F1E36" />
+  <title>One Hour Bakery LLC.SP — v4.5 Unified AI Edition</title>
+  <style>
+    :root{
+      --navy:#0F1E36;
+      --gold:#C5A059;
+      --bg:#F8FAFC;
+      --card:#FFFFFF;
+      --border:#E2E8F0;
+      --danger:#DC2626;
+      --dangerBg:#FEF2F2;
+      --ok:#15803D;
+      --okBg:#F0FDF4;
+      --warn:#92400E;
+      --warnBg:#FEF3C7;
+      --muted:#64748B;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+      background:var(--bg);
+      color:var(--navy);
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+    }
+    header{
+      background:var(--navy);
+      color:#fff;
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:3px solid var(--gold);
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;}
+    .brand img{width:42px;height:42px;border-radius:10px;object-fit:cover;display:none;border:1.5px solid var(--gold);background:#fff;}
+    .version-pill{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(197,160,89,.2);color:var(--gold);border:1px solid var(--gold);margin-inline-start:6px;}
+    .container{max-width:1300px;margin:20px auto;padding:0 16px 48px;}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:14px;}
+    .kpi{background:rgba(255,255,255,.96);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+    .kpi span{font-size:13px;color:var(--muted);}
+    .kpi b{display:block;font-size:22px;margin-top:4px;color:var(--navy);}
+    .kpi.alert{border-color:#FECACA;background:var(--dangerBg);color:var(--danger);}
+    .kpi.alert b,.kpi.alert span{color:var(--danger);}
+    .card{background:rgba(255,255,255,.97);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+    .tab{padding:9px 13px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;font-weight:700;color:var(--navy);font-size:13px;}
+    .tab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+    button{padding:8px 13px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-weight:700;color:var(--navy);font-size:13px;}
+    button.gold{background:var(--gold);color:var(--navy);border:none;}
+    button.navy{background:var(--navy);color:#fff;border:none;}
+    button.wa{background:#16A34A;color:#fff;border:none;}
+    button.danger{background:var(--dangerBg);color:var(--danger);border-color:#FECACA;}
+    input,select,textarea{padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;font-family:inherit;}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;}
+    .staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .staff-tile{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fff;cursor:pointer;transition:.15s;}
+    .staff-tile:hover{border-color:var(--gold);}
+    .staff-tile.alert{border-color:#FCA5A5;background:var(--dangerBg);}
+    .avatar{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:8px;overflow:hidden;border:2px solid var(--gold);}
+    .avatar img{width:100%;height:100%;object-fit:cover;}
+    .badge{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF2FF;color:var(--navy);display:inline-block;}
+    .badge.red{background:var(--dangerBg);color:var(--danger);}
+    .badge.ok{background:var(--okBg);color:var(--ok);}
+    .badge.warn{background:var(--warnBg);color:var(--warn);}
+    table{width:100%;border-collapse:collapse;font-size:14px;}
+    th,td{padding:8px;border-bottom:1px solid var(--border);text-align:start;vertical-align:middle;}
+    th{background:#F1F5F9;font-weight:700;}
+    .modal{position:fixed;inset:0;background:rgba(15,30,54,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;}
+    .modal-box{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:90vh;overflow:auto;padding:20px;}
+    .banner{padding:10px 14px;border-radius:10px;background:var(--warnBg);border:1px solid #FCD34D;color:var(--warn);margin-bottom:12px;display:none;font-weight:600;}
+    .ai-box{background:#F8FAFC;border:1px solid var(--gold);border-radius:10px;padding:14px;white-space:pre-line;line-height:1.7;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="logoImg" alt="Logo" />
+      <div>
+        <strong id="brandTitle">One Hour Bakery LLC.SP</strong>
+        <span class="version-pill">v4.5 Unified AI</span>
+        <div style="font-size:12px;opacity:.85;" id="brandSub">الشارقة</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+      </select>
+      <span id="userBadge" class="badge">غير مسجل</span>
+      <button id="logoutBtn" style="display:none;" onclick="logoutUser()">خروج</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="reminderBanner" class="banner"></div>
+
+    <section id="loginView" class="card" style="max-width:480px;margin:30px auto;">
+      <h3 id="t_login" style="margin-top:0;">تسجيل الدخول — One Hour Bakery LLC.SP</h3>
+      <div style="display:grid;gap:10px;">
+        <select id="loginRole" onchange="toggleStaffLoginSelect()">
+          <option value="admin">Admin</option>
+          <option value="barista">Barista</option>
+          <option value="bakery">Bakery</option>
+          <option value="kitchen">Kitchen</option>
+        </select>
+        <select id="loginStaffPick" style="display:none;"></select>
+        <input id="loginName" placeholder="الاسم (اختياري للمسؤول)" />
+        <input id="loginPin" type="password" placeholder="PIN" />
+        <button id="t_login_btn" class="gold" onclick="loginFromForm()">دخول</button>
+        <small style="color:var(--muted);">PIN الافتراضي: المسؤول <b>1234</b> | الموظفون <b>1111</b></small>
+      </div>
+    </section>
+
+    <div id="appView" style="display:none;">
+      <div class="kpis admin-only">
+        <div class="kpi"><span data-i18n="kpi_staff">إجمالي الموظفين</span><b id="kpiStaff">0</b></div>
+        <div class="kpi"><span data-i18n="kpi_staff_pdf">ملفات PDF الموظفين</span><b id="kpiStaffPdf">0</b></div>
+        <div class="kpi"><span data-i18n="kpi_company_pdf">مستندات الشركة PDF</span><b id="kpiCompanyPdf">0</b></div>
+        <div class="kpi"><span data-i18n="kpi_payroll">إجمالي الرواتب (AED)</span><b id="kpiPayroll">0</b></div>
+        <div class="kpi"><span data-i18n="kpi_near">الوثائق القريبة (30 يوم)</span><b id="kpiNear">0</b></div>
+        <div class="kpi alert"><span data-i18n="kpi_alerts">تنبيهات نقص/انتهاء</span><b id="kpiAlerts">0</b></div>
+      </div>
+
+      <section class="card" id="staffShiftCard" style="display:none;">
+        <div class="row" style="justify-content:space-between;margin:0;">
+          <div id="staffShiftInfo">-</div>
+          <div class="row" style="margin:0;">
+            <button id="btnCheckIn" class="navy" onclick="markAttendance('in')">تسجيل الحضور</button>
+            <button id="btnCheckOut" class="gold" onclick="markAttendance('out')">تسجيل الانصراف</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <button class="tab" data-tab="barista" onclick="openProtectedTab('barista')">الباريستا</button>
+        <button class="tab" data-tab="bakery" onclick="openProtectedTab('bakery')">المخبز</button>
+        <button class="tab" data-tab="kitchen" onclick="openProtectedTab('kitchen')">المطبخ</button>
+        <button class="tab" data-tab="shortages" onclick="openProtectedTab('shortages')">طلب الخامات الناقصة</button>
+        <button class="tab admin-only" data-tab="items_admin" onclick="openProtectedTab('items_admin')">إدارة الخامات</button>
+        <button class="tab" data-tab="menu_items" onclick="openProtectedTab('menu_items')">قائمة المنيو</button>
+        <button class="tab admin-only" data-tab="shifts" onclick="openProtectedTab('shifts')">جدول العمل اليومي</button>
+        <button class="tab admin-only" data-tab="staff_docs" onclick="openProtectedTab('staff_docs')">ملفات الموظفين (PDF)</button>
+        <button class="tab admin-only" data-tab="company_docs" onclick="openProtectedTab('company_docs')">مستندات الشركة (PDF)</button>
+        <button class="tab admin-only" data-tab="expenses" onclick="openProtectedTab('expenses')">المصاريف</button>
+        <button class="tab admin-only" data-tab="payroll" onclick="openProtectedTab('payroll')">الرواتب</button>
+        <button class="tab admin-only" data-tab="closing" onclick="openProtectedTab('closing')">الإغلاق (يومي/شهري/سنوي)</button>
+        <button class="tab admin-only" data-tab="ai_assistant" onclick="openProtectedTab('ai_assistant')">المساعد الذكي AI</button>
+        <button class="tab admin-only" data-tab="settings" onclick="openProtectedTab('settings')">الإعدادات والتحديثات</button>
+      </div>
+
+      <section class="card" data-view="barista"><h3>Barista</h3><div id="dept_barista"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('barista')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('barista','الباريستا')">طلب نواقص واتساب (0589030148)</button></div></section>
+      <section class="card" data-view="bakery"><h3>Bakery</h3><div id="dept_bakery"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('bakery')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('bakery','المخبز')">طلب نواقص واتساب (0589030148)</button></div></section>
+      <section class="card" data-view="kitchen"><h3>Kitchen</h3><div id="dept_kitchen"></div><div class="row" style="margin-top:10px;"><button onclick="saveDeptCounts('kitchen')">حفظ الجرد</button><button class="wa" onclick="sendShortageOrder('kitchen','المطبخ')">طلب نواقص واتساب (0589030148)</button></div></section>
+
+      <section class="card" data-view="shortages">
+        <h3 id="t_shortages_title">طلب الخامات الناقصة</h3>
+        <div class="row">
+          <select id="shortageDept" onchange="onShortageDeptChange()">
+            <option value="all">كل الأقسام</option>
+            <option value="barista">الباريستا</option>
+            <option value="bakery">المخبز</option>
+            <option value="kitchen">المطبخ</option>
+          </select>
+          <select id="shName" onchange="onShortageItemSelect()" style="min-width:240px;"></select>
+          <input id="shUnit" placeholder="الوحدة" style="width:100px;" readonly />
+          <input id="shMin" type="number" placeholder="الحد الأدنى" style="width:110px;" readonly />
+          <input id="shAvail" type="number" placeholder="المتوفر" style="width:110px;" />
+          <button class="gold" onclick="addShortageItem()">إضافة خامة</button>
+          <button class="wa" onclick="sendShortagesWhatsApp()">إرسال طلب واتساب (0589030148)</button>
+        </div>
+        <div id="shortagesTable"></div>
+      </section>
+
+      <section class="card" data-view="menu_items">
+        <h3 id="t_menu_title">قائمة المنيو والمكونات</h3>
+        <div id="menuItemsTable"></div>
+      </section>
+
+      <section class="card admin-only" data-view="items_admin">
+        <h3>إدارة قائمة الخامات والحد الأدنى</h3>
+        <div class="row">
+          <select id="newItemDept"><option value="barista">الباريستا</option><option value="bakery">المخبز</option><option value="kitchen">المطبخ</option></select>
+          <input id="newItemName" placeholder="اسم الخامة" />
+          <input id="newItemUnit" placeholder="الوحدة" style="width:110px;" />
+          <input id="newItemMin" type="number" placeholder="الحد الأدنى" style="width:110px;" />
+          <button class="gold" onclick="addCatalogItem()">إضافة خامة</button>
+        </div>
+        <div id="catalogList"></div>
+      </section>
+
+      <section class="card admin-only" data-view="shifts">
+        <h3 id="t_shifts_title">جدول عمل الموظفين اليومي</h3>
+        <div class="row">
+          <input id="shiftDate" type="date" />
+          <select id="shiftStaff"></select>
+          <select id="shiftType">
+            <option value="صباحية (7:00 ص - 3:00 م)">صباحية (7:00 ص - 3:00 م)</option>
+            <option value="مسائية (3:00 م - 11:00 م)">مسائية (3:00 م - 11:00 م)</option>
+            <option value="وردية كاملة">وردية كاملة</option>
+            <option value="إجازة أسبوعية">إجازة أسبوعية</option>
+          </select>
+          <input id="shiftNote" placeholder="ملاحظة" />
+          <button class="gold" onclick="addShift()">إضافة</button>
+          <button class="navy" onclick="publishShiftsForToday()">نشر الجدول للموظفين</button>
+          <button class="wa" onclick="sendDailyShiftSummaryWA()">WhatsApp</button>
+        </div>
+        <div id="shiftsTable"></div>
+        <h4 id="t_att_title">سجل الحضور والانصراف</h4>
+        <div id="attendanceTable"></div>
+      </section>
+
+      <section class="card admin-only" data-view="staff_docs">
+        <h3>ملفات الموظفين (PDF) — أيقونة وصورة وPIN فردي</h3>
+        <div class="row">
+          <input id="staffNameInput" placeholder="اسم الموظف" />
+          <select id="staffRoleInput"><option value="barista">الباريستا</option><option value="bakery">المخبز</option><option value="kitchen">المطبخ</option></select>
+          <input id="staffPinInput" placeholder="PIN خاص (1111)" style="width:140px;" />
+          <button class="gold" onclick="addStaffMember()">إضافة موظف</button>
+        </div>
+        <div id="staffTiles" class="staff-grid"></div>
+      </section>
+
+      <section class="card admin-only" data-view="company_docs">
+        <h3>مستندات الشركة (صفحة مستقلة — PDF)</h3>
+        <div class="row">
+          <select id="companyDocType">
+            <option value="الرخصة التجارية">الرخصة التجارية</option>
+            <option value="عقد الإيجار">عقد الإيجار</option>
+            <option value="موافقات البلدية والدفاع المدني">موافقات البلدية والدفاع المدني</option>
+            <option value="التسجيل الضريبي TRN">التسجيل الضريبي TRN</option>
+            <option value="التأمينات">التأمينات</option>
+          </select>
+          <input id="companyDocExpiry" type="date" />
+          <input id="companyDocFile" type="file" accept="application/pdf" />
+          <button class="gold" onclick="uploadCompanyPdf()">رفع PDF</button>
+        </div>
+        <div id="companyDocsTable"></div>
+      </section>
+
+      <section class="card admin-only" data-view="expenses">
+        <h3>إدارة المصاريف (إدخال حر من المسؤول بدون أرقام جاهزة)</h3>
+        <div class="grid2">
+          <div>
+            <h4>إضافة بند/قسم مصروف</h4>
+            <div class="row">
+              <input id="expCatCode" placeholder="رقم/رمز يكتبه المسؤول (مثال: 6100 أو A1)" style="width:190px;" />
+              <input id="expCatName" placeholder="اسم البند (مثال: إيجار، كهرباء)" />
+              <button onclick="addExpenseCategory()">إضافة بند</button>
+            </div>
+            <div id="expCatsList"></div>
+          </div>
+          <div>
+            <h4>تسجيل مصروف</h4>
+            <div class="row">
+              <input id="expCustomCode" placeholder="رقم/رمز البند (يكتبه المسؤول)" style="width:180px;" />
+              <select id="expCategory" onchange="syncExpCodeFromCat()"></select>
+              <input id="expKindLabel" placeholder="النوع (ثابت / متغير)" style="width:150px;" />
+              <input id="expAmount" type="number" step="0.01" placeholder="المبلغ AED" style="width:120px;" />
+              <input id="expDate" type="date" />
+              <button class="gold" onclick="addExpenseEntry()">حفظ</button>
+            </div>
+            <div id="expensesTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card admin-only" data-view="payroll">
+        <h3>حاسبة الرواتب الموحدة لجميع الموظفين</h3>
+        <div class="row">
+          <label>أيام الشهر: <input id="payBulkMonthDays" type="number" value="30" style="width:85px;" onchange="renderPayroll()" /></label>
+          <button class="gold" onclick="saveAllPayrollRows()">حفظ رواتب جميع الموظفين</button>
+          <button class="wa" onclick="sendPayrollWA()">إرسال ملخص الرواتب واتساب</button>
+        </div>
+        <div id="payrollTable"></div>
+      </section>
+
+      <section class="card admin-only" data-view="closing">
+        <h3>الإغلاق اليومي والشهري والسنوي</h3>
+        <div class="row">
+          <input id="closeDate" type="date" />
+          <input id="closeCash" type="number" placeholder="مبيعات كاش" style="width:130px;" />
+          <input id="closeCard" type="number" placeholder="مبيعات بطاقة" style="width:130px;" />
+          <button class="gold" onclick="saveClosing()">حفظ الإغلاق</button>
+          <button class="wa" onclick="ohbSendSummaryWA()">ملخص الإغلاق واتساب</button>
+          <button onclick="exportClosingCsv()">تصدير CSV</button>
+        </div>
+        <div id="closingSummary" class="kpis"></div>
+        <div id="closingTable"></div>
+      </section>
+
+      <section class="card admin-only" data-view="ai_assistant">
+        <h3>المساعد الذكي الداخلي للتشغيل والتحديث المستمر</h3>
+        <div class="row">
+          <button class="gold" onclick="generateSmartAIReport()">توليد تقرير الذكاء الاصطناعي الآن</button>
+          <button class="wa" onclick="sendAIReportWA()">إرسال التقرير واتساب (0589030148)</button>
+          <button onclick="exportAIReportTxt()">تصدير التقرير TXT</button>
+          <button class="navy" onclick="printAIReport()">طباعة التقرير</button>
+        </div>
+        <div id="aiReportBox" class="ai-box">اضغط «توليد تقرير الذكاء الاصطناعي الآن» لتحليل النواقص، الهدر، المستندات القريبة من الانتهاء، والمصاريف.</div>
+        <hr style="margin:16px 0;border:none;border-top:1px solid var(--border);" />
+        <h4>ربط اختياري بمفتاح Gemini API</h4>
+        <div class="row">
+          <input id="aiApiKey" type="password" placeholder="Gemini API Key" style="min-width:260px;" />
+          <button onclick="saveAIKey()">حفظ المفتاح</button>
+          <input id="aiPrompt" placeholder="اسأل المساعد..." style="flex:1;min-width:220px;" />
+          <button class="navy" onclick="askExternalAI()">اسأل</button>
+        </div>
+        <div id="aiChatOut" class="ai-box" style="display:none;"></div>
+      </section>
+
+      <section class="card admin-only" data-view="settings">
+        <h3 id="t_settings_title">الإعدادات والتحديثات</h3>
+        <div class="grid2">
+          <div class="card">
+            <h4>الأرقام السرية (PIN) والواتساب</h4>
+            <div class="row">
+              <input id="pinAdmin" placeholder="PIN المسؤول" style="width:120px;" />
+              <input id="pinStaff" placeholder="PIN الموظفين" style="width:120px;" />
+              <input id="waSetting" placeholder="971589030148" style="width:160px;" />
+              <button class="gold" onclick="saveSecuritySettings()">حفظ</button>
+            </div>
+          </div>
+          <div class="card">
+            <h4>الشعار، الخلفية، ولون الهوية</h4>
+            <div class="row">
+              <label>الشعار: <input type="file" accept="image/*" onchange="uploadThemeImage('logo',this)" /></label>
+              <label>الخلفية: <input type="file" accept="image/*" onchange="uploadThemeImage('bg',this)" /></label>
+              <input id="themeColor" type="color" onchange="setThemeColor(this.value)" />
+            </div>
+          </div>
+          <div class="card">
+            <h4>نغمات الإشعارات ومواضع التفعيل</h4>
+            <div class="row">
+              <select id="soundTone" onchange="saveAlertPrefs()">
+                <option value="classic">نغمة كلاسيكية هادئة</option>
+                <option value="chime">رنين تنبيه واضح</option>
+                <option value="double">نغمة مزدوجة</option>
+                <option value="kitchen">جرس مطبخ</option>
+              </select>
+              <button onclick="playAlertSound()">تجربة النغمة</button>
+            </div>
+            <div style="display:grid;gap:6px;font-size:14px;">
+              <label><input type="checkbox" id="sndEnabled" onchange="saveAlertPrefs()" /> تفعيل أصوات الإشعارات</label>
+              <label><input type="checkbox" id="alShortage" onchange="saveAlertPrefs()" /> تنبيه عند نقص الخامات</label>
+              <label><input type="checkbox" id="al1AM" onchange="saveAlertPrefs()" /> تذكير يومي الساعة 1:00 صباحاً</label>
+              <label><input type="checkbox" id="alExpiry" onchange="saveAlertPrefs()" /> تنبيه انتهاء المستندات (30 يوماً)</label>
+              <label><input type="checkbox" id="alAttendance" onchange="saveAlertPrefs()" /> تنبيه عند تسجيل حضور/انصراف</label>
+            </div>
+          </div>
+          <div class="card">
+            <h4>النسخ الاحتياطي والتحديث المستمر</h4>
+            <div class="row">
+              <button class="gold" onclick="exportBackupJson()">تصدير نسخة JSON</button>
+              <input type="file" accept="application/json" onchange="importBackupJson(this)" />
+              <button onclick="ohbResetSessionUI()">تحديث الواجهة بأمان</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="staffModal" class="modal" onclick="if(event.target===this)closeStaffModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h3 id="modalStaffTitle" style="margin:0;">ملف الموظف</h3>
+        <button onclick="closeStaffModal()">إغلاق</button>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <label>صورة الموظف: <input type="file" accept="image/*" onchange="uploadStaffPhoto(this)" /></label>
+        <input id="modalStaffPin" placeholder="PIN خاص بالموظف" style="width:140px;" />
+        <button onclick="updateStaffPin()">حفظ PIN</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+      <div class="row">
+        <select id="staffDocCategory">
+          <option value="جواز السفر">جواز السفر</option>
+          <option value="الهوية الإماراتية">الهوية الإماراتية</option>
+          <option value="الإقامة / تأشيرة العمل">الإقامة / تأشيرة العمل</option>
+          <option value="البطاقة الصحية">البطاقة الصحية</option>
+          <option value="سلامة الغذاء">سلامة الغذاء</option>
+          <option value="عقد العمل">عقد العمل</option>
+          <option value="السيرة الذاتية / الصورة">السيرة الذاتية / الصورة</option>
+        </select>
+        <input id="staffDocExpiry" type="date" />
+        <input id="staffDocFile" type="file" accept="application/pdf" />
+        <button class="gold" onclick="uploadStaffPdf()">رفع PDF</button>
+      </div>
+      <div id="modalStaffDocsList"></div>
+    </div>
+  </div>
+
+  <script>
+    if (typeof structuredClone === 'undefined') { window.structuredClone = (o) => JSON.parse(JSON.stringify(o)); }
+
+    const MENU_ITEMS = [
+      {"name": "Egg & Avocado Sandwich", "ingredients": "Brown toast, butter, avocado, egg, salad dressing", "source": "From menu"},
+      {"name": "Egg & Bacon Sandwich", "ingredients": "Wheat toast, butter, beef, bacon, tomato, lettuce, egg, salad dressing", "source": "From menu"},
+      {"name": "Cucumber & Egg Sandwich", "ingredients": "Wheat toast, butter, cucumber, egg, salad dressing", "source": "From menu"},
+      {"name": "Cheese & Beef Bacon Croissant", "ingredients": "Beef bacon, croissant, butter, lettuce, sliced cheese", "source": "From menu"},
+      {"name": "Egg, Lettuce & Cheese Croissant", "ingredients": "Croissant, egg, cheese, lettuce, butter", "source": "From menu"},
+      {"name": "Beef Burger", "ingredients": "Fresh beef, burger bun, butter, cheese, lettuce", "source": "From menu"},
+      {"name": "Chicken Burger", "ingredients": "Fresh chicken, burger bun, butter, lettuce, cheese", "source": "From menu"},
+      {"name": "Apple & Cucumber Salad", "ingredients": "Apple, cucumber, light dressing", "source": "From description"},
+      {"name": "Creamy Mushroom & Soft Egg Toast", "ingredients": "Toast, mushroom, cream, egg", "source": "Estimated"},
+      {"name": "Ham & Soft Egg Croissant Plate", "ingredients": "Croissant, ham, egg", "source": "Estimated"},
+      {"name": "Tuna & Avocado Toast with Egg", "ingredients": "Toast, tuna, avocado, egg", "source": "Estimated"},
+      {"name": "Classic Croissant Breakfast Plate", "ingredients": "Croissant, (other ingredients unspecified)", "source": "Estimated"},
+      {"name": "Open Avocado & Blueberry Toast", "ingredients": "Toast, avocado, blueberry", "source": "Estimated"},
+      {"name": "Light Tuna Plate", "ingredients": "Tuna, (other ingredients unspecified)", "source": "Estimated"},
+      {"name": "Italian Basil Pizza", "ingredients": "Dough, tomato sauce, mozzarella, basil", "source": "Estimated"},
+      {"name": "Beef, Bacon & Tomato Pizza", "ingredients": "Dough, tomato sauce, mozzarella, beef, bacon, tomato", "source": "Estimated"},
+      {"name": "Pineapple Pizza", "ingredients": "Dough, tomato sauce, mozzarella, pineapple", "source": "Estimated"},
+      {"name": "Onion, Mushroom & Cheese Pizza", "ingredients": "Dough, tomato sauce, mozzarella, onion, mushroom", "source": "Estimated"},
+      {"name": "Egg, Tomato & Cheese Croissant", "ingredients": "Croissant, egg, tomato, cheese", "source": "Estimated"},
+      {"name": "Creamy Chicken & Mushroom Pasta", "ingredients": "Pasta, chicken, mushroom, cream", "source": "Estimated"}
+    ];
+
+    const ITEM_TRANSLATIONS = {
+      "Espresso Coffee Beans": { ar: "حبوب قهوة إسبرسو", de: "Espresso-Bohnen", ru: "Зерна эспрессо" },
+      "V60 Coffee Beans": { ar: "حبوب قهوة V60", de: "V60-Kaffeebohnen", ru: "Зерна V60" },
+      "V60 Filters": { ar: "فلاتر V60", de: "V60-Filter", ru: "Фильтры V60" },
+      "Full Cream Milk": { ar: "حليب كامل الدسم", de: "Vollmilch", ru: "Цельное молоко" },
+      "Oat Milk": { ar: "حليب الشوفان", de: "Hafermilch", ru: "Овсяное молоко" },
+      "Almond Milk": { ar: "حليب اللوز", de: "Mandelmilch", ru: "Миндальное молоко" },
+      "Whipping Cream": { ar: "كريمة خفق", de: "Schlagsahne", ru: "Взбитые сливки" },
+      "Vanilla Ice Cream": { ar: "آيس كريم فانيليا", de: "Vanilleeis", ru: "Ванильное мороженое" },
+      "Black Tea": { ar: "شاي أسود", de: "Schwarztee", ru: "Черный чай" },
+      "Green Tea": { ar: "شاي أخضر", de: "Grüner Tee", ru: "Зеленый чай" },
+      "Specialty Herbal Tea": { ar: "شاي أعشاب مختص", de: "Kräutertee", ru: "Травяной чай" },
+      "Matcha": { ar: "ماتشا", de: "Matcha", ru: "Матча" },
+      "Chai Latte Mix": { ar: "خلطة شاي لاتيه", de: "Chai-Latte-Mix", ru: "Смесь чай латте" },
+      "Cocoa Powder": { ar: "بودرة كاكاو", de: "Kakaopulver", ru: "Какао-порошок" },
+      "Chocolate Sauce": { ar: "صوص شوكولاتة", de: "Schokoladensauce", ru: "Шоколадный соус" },
+      "Caramel Sauce": { ar: "صوص كراميل", de: "Karamellsauce", ru: "Карамельный соус" },
+      "Vanilla Syrup": { ar: "سيروب فانيليا", de: "Vanillesirup", ru: "Ванильный сироп" },
+      "Caramel Syrup": { ar: "سيروب كراميل", de: "Karamellsirup", ru: "Карамельный сироп" },
+      "Hazelnut Syrup": { ar: "سيروب بندق", de: "Haselnusssirup", ru: "Ореховый сироп" },
+      "Sugar": { ar: "سكر", de: "Zucker", ru: "Сахар" },
+      "Honey": { ar: "عسل", de: "Honig", ru: "Мед" },
+      "Oranges": { ar: "برتقال", de: "Orangen", ru: "Апельсины" },
+      "Eggs": { ar: "بيض", de: "Eier", ru: "Яйца" },
+      "Fresh Beef": { ar: "لحم بقري طازج", de: "Frisches Rindfleisch", ru: "Свежая говядина" },
+      "Fresh Chicken": { ar: "دجاج طازج", de: "Frisches Hähnchen", ru: "Свежая курица" },
+      "Beef Bacon": { ar: "بيكون بقري", de: "Rinderbacon", ru: "Говяжий бекон" },
+      "Ham *": { ar: "لحم مدخن *", de: "Schinken *", ru: "Ветчина *" },
+      "Tuna *": { ar: "تونة *", de: "Thunfisch *", ru: "Тунец *" },
+      "Brown Toast Bread": { ar: "توست بني", de: "Brauner Toast", ru: "Коричневый тост" },
+      "Wheat Toast Bread": { ar: "توست قمح", de: "Weizentoast", ru: "Пшеничный тост" },
+      "Burger Buns": { ar: "خبز برجر", de: "Burgerbrötchen", ru: "Булочки для бургера" },
+      "Croissant": { ar: "كرواسون", de: "Croissant", ru: "Круассан" },
+      "Pizza Dough *": { ar: "عجينة بيتزا *", de: "Pizzateig *", ru: "Тесто для пиццы *" },
+      "Pasta *": { ar: "باستا *", de: "Pasta *", ru: "Паста *" },
+      "Butter": { ar: "زبدة", de: "Butter", ru: "Масло" },
+      "Sliced Cheese": { ar: "جبن شرائح", de: "Scheibenkäse", ru: "Сыр в ломтиках" },
+      "Mozzarella Cheese *": { ar: "جبن موزاريلا *", de: "Mozzarella *", ru: "Моцарелла *" },
+      "Cooking Cream *": { ar: "كريمة طبخ *", de: "Kochsahne *", ru: "Сливки для готовки *" },
+      "Lettuce": { ar: "خس", de: "Salat", ru: "Салат" },
+      "Tomatoes": { ar: "طماطم", de: "Tomaten", ru: "Помидоры" },
+      "Cucumber": { ar: "خيار", de: "Gurke", ru: "Огурец" },
+      "Avocado": { ar: "أفوكادو", de: "Avocado", ru: "Авокадо" },
+      "Potatoes": { ar: "بطاطس", de: "Kartoffeln", ru: "Картофель" },
+      "Onions *": { ar: "بصل *", de: "Zwiebeln *", ru: "Лук *" },
+      "Flour T45": { ar: "طحين T45", de: "Mehl T45", ru: "Мука T45" },
+      "Flour T55": { ar: "طحين T55", de: "Mehl T55", ru: "Мука T55" },
+      "Flour T65": { ar: "طحين T65", de: "Mehl T65", ru: "Мука T65" },
+      "Whole Wheat Flour": { ar: "طحين قمح كامل", de: "Vollkornmehl", ru: "Цельнозерновая мука" },
+      "Sourdough Starter": { ar: "خميرة طبيعية", de: "Sauerteigstarter", ru: "Закваска" },
+      "Instant Yeast": { ar: "خميرة فورية", de: "Trockenhefe", ru: "Сухие дрожжи" },
+      "Salt": { ar: "ملح", de: "Salz", ru: "Соль" },
+      "White Sugar": { ar: "سكر أبيض", de: "Weißer Zucker", ru: "Белый сахар" },
+      "Brown Sugar": { ar: "سكر بني", de: "Brauner Zucker", ru: "Коричневый сахар" },
+      "Icing Sugar": { ar: "سكر بودرة", de: "Puderzucker", ru: "Сахарная пудра" },
+      "Croissant Laminating Butter": { ar: "زبدة توريق كرواسون", de: "Tourierbutter", ru: "Масло для слоения" },
+      "Vegetable Oil": { ar: "زيت نباتي", de: "Pflanzenöl", ru: "Растительное масло" },
+      "Milk": { ar: "حليب", de: "Milch", ru: "Молоко" },
+      "Milk Powder": { ar: "حليب بودرة", de: "Milchpulver", ru: "Сухое молоко" },
+      "Cream Cheese": { ar: "جبن كريمي", de: "Frischkäse", ru: "Творожный сыр" },
+      "Mascarpone": { ar: "ماسكاربوني", de: "Mascarpone", ru: "Маскарпоне" },
+      "Dark Chocolate": { ar: "شوكولاتة داكنة", de: "Zartbitterschokolade", ru: "Темный шоколад" },
+      "Milk Chocolate": { ar: "شوكولاتة بالحليب", de: "Vollmilchschokolade", ru: "Молочный шоколад" }
+    };
+
+    const UNIT_I18N = {
+      kg: { ar: "كجم", en: "kg", de: "kg", ru: "кг" },
+      L:  { ar: "لتر", en: "L",  de: "L",  ru: "л" },
+      pcs:{ ar: "قطعة", en: "pcs",de: "Stk",ru: "шт" },
+      pack:{ar: "عبوة", en: "pack",de:"Pack",ru: "уп" },
+      bottle:{ar:"زجاجة",en:"bottle",de:"Flasche",ru:"бут" },
+      bunch:{ar:"ربطة",en:"bunch",de:"Bund",ru:"пучок" }
+    };
+
+    function trItem(name){
+      const lang = cfg.lang || 'ar';
+      if(lang === 'en') return name;
+      const t = ITEM_TRANSLATIONS[name];
+      return (t && t[lang]) ? t[lang] : name;
+    }
+    function trUnit(u){
+      const lang = cfg.lang || 'ar';
+      const m = UNIT_I18N[u];
+      return (m && m[lang]) ? m[lang] : (u || '-');
+    }
+
+    const I18N = {
+      ar:{dir:'rtl',sub:'الشارقة',login:'تسجيل الدخول — One Hour Bakery LLC.SP',loginBtn:'دخول',checkIn:'تسجيل الحضور',checkOut:'تسجيل الانصراف',shifts:'جدول العمل اليومي',att:'سجل الحضور والانصراف',settings:'الإعدادات والتحديثات',shortages:'طلب الخامات الناقصة',menu:'قائمة المنيو والمكونات',kpi_staff:'إجمالي الموظفين',kpi_staff_pdf:'ملفات PDF الموظفين',kpi_company_pdf:'مستندات الشركة PDF',kpi_payroll:'إجمالي الرواتب (AED)',kpi_near:'الوثائق القريبة (30 يوم)',kpi_alerts:'تنبيهات نقص/انتهاء',tabs:{barista:'الباريستا',bakery:'المخبز',kitchen:'المطبخ',shortages:'طلب الخامات الناقصة',items_admin:'إدارة الخامات',menu_items:'قائمة المنيو',shifts:'جدول العمل اليومي',staff_docs:'ملفات الموظفين (PDF)',company_docs:'مستندات الشركة (PDF)',expenses:'المصاريف',payroll:'الرواتب',closing:'الإغلاق (يومي/شهري/سنوي)',ai_assistant:'المساعد الذكي AI',settings:'الإعدادات والتحديثات'}},
+      en:{dir:'ltr',sub:'Sharjah',login:'Sign In — One Hour Bakery LLC.SP',loginBtn:'Login',checkIn:'Check In',checkOut:'Check Out',shifts:'Daily Work Schedule',att:'Attendance & Checkout Log',settings:'Settings & Updates',shortages:'Shortage Order',menu:'Menu & Ingredients',kpi_staff:'Total Staff',kpi_staff_pdf:'Staff PDFs',kpi_company_pdf:'Company PDFs',kpi_payroll:'Total Payroll (AED)',kpi_near:'Expiring (30d)',kpi_alerts:'Alerts',tabs:{barista:'Barista',bakery:'Bakery',kitchen:'Kitchen',shortages:'Shortages',items_admin:'Items Admin',menu_items:'Menu',shifts:'Shifts',staff_docs:'Staff PDFs',company_docs:'Company PDFs',expenses:'Expenses',payroll:'Payroll',closing:'Closing',ai_assistant:'AI Assistant',settings:'Settings'}},
+      de:{dir:'ltr',sub:'Schardscha',login:'Anmelden — One Hour Bakery LLC.SP',loginBtn:'Login',checkIn:'Kommen',checkOut:'Gehen',shifts:'Tageseinsatzplan',att:'Anwesenheits- & Abmeldeprotokoll',settings:'Einstellungen & Updates',shortages:'Fehlbestand-Bestellung',menu:'Menü & Zutaten',kpi_staff:'Mitarbeiter',kpi_staff_pdf:'Mitarbeiter-PDFs',kpi_company_pdf:'Firmen-PDFs',kpi_payroll:'Löhne (AED)',kpi_near:'Bald fällig (30T)',kpi_alerts:'Warnungen',tabs:{barista:'Barista',bakery:'Bäckerei',kitchen:'Küche',shortages:'Fehlbestand',items_admin:'Artikel',menu_items:'Menü',shifts:'Schichten',staff_docs:'Mitarbeiter-PDF',company_docs:'Firmen-PDF',expenses:'Kosten',payroll:'Gehalt',closing:'Abschluss',ai_assistant:'KI-Assistent',settings:'Einstellungen'}},
+      ru:{dir:'ltr',sub:'Шарджа',login:'Вход — One Hour Bakery LLC.SP',loginBtn:'Войти',checkIn:'Приход',checkOut:'Уход',shifts:'График работы',att:'Журнал прихода и ухода',settings:'Настройки и обновления',shortages:'Заказ остатков',menu:'Меню и ингредиенты',kpi_staff:'Сотрудники',kpi_staff_pdf:'PDF сотрудников',kpi_company_pdf:'PDF компании',kpi_payroll:'Зарплаты (AED)',kpi_near:'Истекают (30д)',kpi_alerts:'Оповещения',tabs:{barista:'Бариста',bakery:'Пекарня',kitchen:'Кухня',shortages:'Остатки',items_admin:'Товары',menu_items:'Меню',shifts:'Смены',staff_docs:'PDF персонала',company_docs:'PDF компании',expenses:'Расходы',payroll:'Зарплата',closing:'Закрытие',ai_assistant:'ИИ-помощник',settings:'Настройки'}}
+    };
+
+    const K = {
+      cat:'ohb_cat_v45', counts:'ohb_cnt_v45', staff:'ohb_stf_v45', shortages:'ohb_sh_v45',
+      expCats:'ohb_exp_cats_v45', exp:'ohb_exp_v45', pay:'ohb_pay_v45',
+      close:'ohb_cls_v45', shifts:'ohb_shf_v45', att:'ohb_att_v45', cfg:'ohb_cfg_v45'
+    };
+    const REQUIRED_UAE_DOCS = ['جواز السفر','الهوية الإماراتية','الإقامة / تأشيرة العمل','البطاقة الصحية','سلامة الغذاء'];
+    const ROLE_PERMISSIONS = {
+      admin:['barista','bakery','kitchen','shortages','items_admin','menu_items','shifts','staff_docs','company_docs','expenses','payroll','closing','ai_assistant','settings'],
+      barista:['barista','shortages','menu_items'], bakery:['bakery','shortages','menu_items'], kitchen:['kitchen','shortages','menu_items']
+    };
+
+    let currentUser=null, activeStaffId=null, db=null, pdfIndex={staff:{},company:[]};
+    let catalog = load(K.cat,{"barista": [{"name": "Espresso Coffee Beans", "unit": "kg", "min": 2}, {"name": "V60 Coffee Beans", "unit": "kg", "min": 2}, {"name": "V60 Filters", "unit": "pack", "min": 2}, {"name": "Full Cream Milk", "unit": "L", "min": 2}, {"name": "Oat Milk", "unit": "L", "min": 2}, {"name": "Almond Milk", "unit": "L", "min": 2}, {"name": "Whipping Cream", "unit": "L", "min": 2}, {"name": "Vanilla Ice Cream", "unit": "L", "min": 2}, {"name": "Black Tea", "unit": "pack", "min": 2}, {"name": "Green Tea", "unit": "pack", "min": 2}, {"name": "Specialty Herbal Tea", "unit": "pack", "min": 2}, {"name": "Matcha", "unit": "pack", "min": 2}, {"name": "Chai Latte Mix", "unit": "pack", "min": 2}, {"name": "Cocoa Powder", "unit": "kg", "min": 2}, {"name": "Chocolate Sauce", "unit": "bottle", "min": 2}, {"name": "Caramel Sauce", "unit": "bottle", "min": 2}, {"name": "Vanilla Syrup", "unit": "bottle", "min": 2}, {"name": "Caramel Syrup", "unit": "bottle", "min": 2}, {"name": "Hazelnut Syrup", "unit": "bottle", "min": 2}, {"name": "Sugar", "unit": "kg", "min": 2}, {"name": "Honey", "unit": "kg", "min": 2}, {"name": "Oranges", "unit": "kg", "min": 2}, {"name": "Lemons", "unit": "kg", "min": 2}, {"name": "Mint", "unit": "bunch", "min": 2}, {"name": "Strawberries", "unit": "kg", "min": 2}, {"name": "Mango", "unit": "kg", "min": 2}, {"name": "Bananas", "unit": "kg", "min": 2}, {"name": "Water", "unit": "carton", "min": 2}, {"name": "Ice", "unit": "bag", "min": 2}, {"name": "Hot Cups & Lids", "unit": "pack", "min": 2}, {"name": "Cold Cups & Lids", "unit": "pack", "min": 2}, {"name": "Straws & Napkins", "unit": "pack", "min": 2}], "kitchen": [{"name": "Eggs", "unit": "pcs", "min": 2}, {"name": "Fresh Beef", "unit": "kg", "min": 2}, {"name": "Fresh Chicken", "unit": "kg", "min": 2}, {"name": "Beef Bacon", "unit": "kg", "min": 2}, {"name": "Ham *", "unit": "kg", "min": 2}, {"name": "Tuna *", "unit": "pack", "min": 2}, {"name": "Brown Toast Bread", "unit": "bunch", "min": 2}, {"name": "Wheat Toast Bread", "unit": "bunch", "min": 2}, {"name": "Burger Buns", "unit": "pcs", "min": 2}, {"name": "Croissant", "unit": "pcs", "min": 2}, {"name": "Pizza Dough *", "unit": "pcs", "min": 2}, {"name": "Pasta *", "unit": "kg", "min": 2}, {"name": "Butter", "unit": "kg", "min": 2}, {"name": "Sliced Cheese", "unit": "pack", "min": 2}, {"name": "Mozzarella Cheese *", "unit": "kg", "min": 2}, {"name": "Cooking Cream *", "unit": "L", "min": 2}, {"name": "Lettuce", "unit": "kg", "min": 2}, {"name": "Tomatoes", "unit": "kg", "min": 2}, {"name": "Cucumber", "unit": "kg", "min": 2}, {"name": "Avocado", "unit": "kg", "min": 2}, {"name": "Potatoes", "unit": "kg", "min": 2}, {"name": "Onions *", "unit": "kg", "min": 2}, {"name": "Mushrooms *", "unit": "kg", "min": 2}, {"name": "Basil *", "unit": "bunch", "min": 2}, {"name": "Lemons *", "unit": "kg", "min": 2}, {"name": "Apples", "unit": "kg", "min": 2}, {"name": "Pineapple *", "unit": "pack", "min": 2}, {"name": "Blueberries *", "unit": "pack", "min": 2}, {"name": "Salad Dressing", "unit": "L", "min": 2}, {"name": "Pizza Tomato Sauce *", "unit": "kg", "min": 2}, {"name": "Mayonnaise *", "unit": "kg", "min": 2}, {"name": "Ketchup *", "unit": "kg", "min": 2}, {"name": "Frying Oil", "unit": "L", "min": 2}, {"name": "Vegetable Oil", "unit": "L", "min": 2}, {"name": "Olive Oil", "unit": "L", "min": 2}, {"name": "Salt", "unit": "kg", "min": 2}, {"name": "Black Pepper *", "unit": "kg", "min": 2}], "bakery": [{"name": "Flour T45", "unit": "kg", "min": 2}, {"name": "Flour T55", "unit": "kg", "min": 2}, {"name": "Flour T65", "unit": "kg", "min": 2}, {"name": "Whole Wheat Flour", "unit": "kg", "min": 2}, {"name": "Sourdough Starter", "unit": "kg", "min": 2}, {"name": "Instant Yeast", "unit": "kg", "min": 2}, {"name": "Salt", "unit": "kg", "min": 2}, {"name": "White Sugar", "unit": "kg", "min": 2}, {"name": "Brown Sugar", "unit": "kg", "min": 2}, {"name": "Icing Sugar", "unit": "kg", "min": 2}, {"name": "Honey", "unit": "kg", "min": 2}, {"name": "Croissant Laminating Butter", "unit": "kg", "min": 2}, {"name": "Butter", "unit": "kg", "min": 2}, {"name": "Vegetable Oil", "unit": "L", "min": 2}, {"name": "Eggs", "unit": "pcs", "min": 2}, {"name": "Milk", "unit": "L", "min": 2}, {"name": "Milk Powder", "unit": "kg", "min": 2}, {"name": "Whipping Cream", "unit": "L", "min": 2}, {"name": "Cream Cheese", "unit": "kg", "min": 2}, {"name": "Mascarpone", "unit": "kg", "min": 2}, {"name": "Dark Chocolate", "unit": "kg", "min": 2}, {"name": "Milk Chocolate", "unit": "kg", "min": 2}, {"name": "White Chocolate", "unit": "kg", "min": 2}, {"name": "Chocolate Sticks (Croissant)", "unit": "pack", "min": 2}, {"name": "Cocoa Powder", "unit": "kg", "min": 2}, {"name": "Vanilla", "unit": "bottle", "min": 2}, {"name": "Baking Powder", "unit": "kg", "min": 2}, {"name": "Baking Soda", "unit": "kg", "min": 2}, {"name": "Cornstarch", "unit": "kg", "min": 2}, {"name": "Gelatin", "unit": "kg", "min": 2}, {"name": "Almond Flour", "unit": "kg", "min": 2}, {"name": "Sliced Almonds", "unit": "kg", "min": 2}, {"name": "Pistachio Paste", "unit": "kg", "min": 2}, {"name": "Hazelnuts", "unit": "kg", "min": 2}, {"name": "Cinnamon", "unit": "kg", "min": 2}, {"name": "Strawberries", "unit": "kg", "min": 2}, {"name": "Mixed Berries", "unit": "kg", "min": 2}, {"name": "Jam", "unit": "kg", "min": 2}, {"name": "Pastry Packaging Boxes", "unit": "pack", "min": 2}]});
+    let counts = load(K.counts,{});
+    let shortages = load(K.shortages,[
+      {dept:'barista',name:'Lavazza Espresso',unit:'bag',min:3,avail:1},
+      {dept:'bakery',name:'NZ Butter',unit:'ctn',min:4,avail:2},
+      {dept:'kitchen',name:'Cooking Oil',unit:'gal',min:2,avail:2}
+    ]);
+    let staffList = load(K.staff,[
+      {id:'s1',name:'أحمد',role:'barista',pin:'1111',photo:''},
+      {id:'s2',name:'سوميه',role:'barista',pin:'1111',photo:''},
+      {id:'s3',name:'swaloop',role:'bakery',pin:'1111',photo:''}
+    ]);
+    let expCats = load(K.expCats,[{code:'',name:'إيجار'},{code:'',name:'رواتب'},{code:'',name:'خامات'},{code:'',name:'كهرباء وماء'}]);
+    let expenses = load(K.exp,[]);
+    let payroll = load(K.pay,[]);
+    let closings = load(K.close,[]);
+    let shifts = load(K.shifts,[]);
+    let attendance = load(K.att,[]);
+    let cfg = load(K.cfg,{
+      pinAdmin:'1234', pinStaff:'1111', wa:'971589030148', lang:'ar',
+      color:'#0F1E36', sound:true, tone:'classic', logo:'', bg:'',
+      alShortage:true, al1AM:true, alExpiry:true, alAttendance:true, aiKey:'', last1AM:''
+    });
+
+    function load(k,f){ try{return JSON.parse(localStorage.getItem(k))||structuredClone(f);}catch{return structuredClone(f);} }
+    function saveAll(){
+      localStorage.setItem(K.cat,JSON.stringify(catalog)); localStorage.setItem(K.counts,JSON.stringify(counts));
+      localStorage.setItem(K.shortages,JSON.stringify(shortages)); localStorage.setItem(K.staff,JSON.stringify(staffList));
+      localStorage.setItem(K.expCats,JSON.stringify(expCats)); localStorage.setItem(K.exp,JSON.stringify(expenses));
+      localStorage.setItem(K.pay,JSON.stringify(payroll)); localStorage.setItem(K.close,JSON.stringify(closings));
+      localStorage.setItem(K.shifts,JSON.stringify(shifts)); localStorage.setItem(K.att,JSON.stringify(attendance));
+      localStorage.setItem(K.cfg,JSON.stringify(cfg));
+    }
+
+    function changeLanguage(lang){
+      cfg.lang = I18N[lang] ? lang : 'ar';
+      const d = I18N[cfg.lang];
+      document.documentElement.lang = cfg.lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langSelect').value = cfg.lang;
+      document.getElementById('brandSub').textContent = d.sub;
+      document.getElementById('t_login').textContent = d.login;
+      document.getElementById('t_login_btn').textContent = d.loginBtn;
+      document.getElementById('btnCheckIn').textContent = d.checkIn;
+      document.getElementById('btnCheckOut').textContent = d.checkOut;
+      document.getElementById('t_shifts_title').textContent = d.shifts;
+      document.getElementById('t_att_title').textContent = d.att;
+      document.getElementById('t_settings_title').textContent = d.settings;
+      document.getElementById('t_shortages_title').textContent = d.shortages;
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(d[k]) el.textContent = d[k]; });
+      document.querySelectorAll('[data-tab]').forEach(b => { const k = b.dataset.tab; if(d.tabs[k]) b.textContent = d.tabs[k]; });
+      const mt = document.getElementById('t_menu_title'); if(mt) mt.textContent = d.menu;
+      if(currentUser){ renderAllDepts(); populateShortageItemDropdown(); renderShortages(); renderCatalogAdmin(); renderMenuItems(); }
+      saveAll();
+    }
+
+    function playAlertSound(toneOverride){
+      if(!cfg.sound) return;
+      const t = toneOverride || cfg.tone || 'classic';
+      try{
+        const ctx=new (window.AudioContext||window.webkitAudioContext)();
+        const beep=(freq,start,dur)=>{
+          const o=ctx.createOscillator(), g=ctx.createGain();
+          o.type=(t==='kitchen'?'triangle':'sine'); o.frequency.value=freq; g.gain.value=0.09;
+          o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+start); o.stop(ctx.currentTime+start+dur);
+        };
+        if(t==='classic') beep(740,0,0.18);
+        else if(t==='chime'){ beep(880,0,0.14); beep(1174,0.16,0.22); }
+        else if(t==='double'){ beep(660,0,0.12); beep(660,0.18,0.12); }
+        else if(t==='kitchen'){ beep(1320,0,0.25); }
+      }catch{}
+    }
+    function saveAlertPrefs(){
+      cfg.tone=document.getElementById('soundTone').value;
+      cfg.sound=document.getElementById('sndEnabled').checked;
+      cfg.alShortage=document.getElementById('alShortage').checked;
+      cfg.al1AM=document.getElementById('al1AM').checked;
+      cfg.alExpiry=document.getElementById('alExpiry').checked;
+      cfg.alAttendance=document.getElementById('alAttendance').checked;
+      saveAll();
+    }
+    function check1AMReminder(){
+      if(!currentUser || currentUser.role!=='admin' || !cfg.al1AM) return;
+      const now=new Date(), today=now.toISOString().slice(0,10);
+      if(now.getHours()>=1 && cfg.last1AM!==today){
+        cfg.last1AM=today; saveAll();
+        const b=document.getElementById('reminderBanner');
+        b.style.display='block';
+        b.textContent='تذكير الساعة 1:00 صباحاً: يرجى تفقد طلبات الخامات الناقصة ومراجعة جدول عمل الموظفين اليوم.';
+        playAlertSound();
+      }
+    }
+
+    function setThemeColor(c){ cfg.color=c; document.documentElement.style.setProperty('--navy',c); saveAll(); }
+    function uploadThemeImage(kind,inp){
+      const f=inp.files[0]; if(!f) return;
+      const r=new FileReader(); r.onload=()=>{ if(kind==='logo') cfg.logo=r.result; else cfg.bg=r.result; applyTheme(); saveAll(); }; r.readAsDataURL(f);
+    }
+    function applyTheme(){
+      document.documentElement.style.setProperty('--navy',cfg.color||'#0F1E36');
+      document.getElementById('soundTone').value=cfg.tone||'classic';
+      document.getElementById('sndEnabled').checked=cfg.sound!==false;
+      document.getElementById('alShortage').checked=cfg.alShortage!==false;
+      document.getElementById('al1AM').checked=cfg.al1AM!==false;
+      document.getElementById('alExpiry').checked=cfg.alExpiry!==false;
+      document.getElementById('alAttendance').checked=cfg.alAttendance!==false;
+      document.getElementById('aiApiKey').value=cfg.aiKey||'';
+      const logo=document.getElementById('logoImg'); if(cfg.logo){ logo.src=cfg.logo; logo.style.display='block'; }
+      document.body.style.backgroundImage=cfg.bg?`url(${cfg.bg})`:'';
+    }
+
+    function openDB(){
+      return new Promise((res,rej)=>{
+        const req=indexedDB.open('OHB_PDF_DB_V45',1);
+        req.onupgradeneeded=e=>{ if(!e.target.result.objectStoreNames.contains('pdfs')) e.target.result.createObjectStore('pdfs',{keyPath:'id'}); };
+        req.onsuccess=e=>{ db=e.target.result; res(db); }; req.onerror=rej;
+      });
+    }
+    function putPdf(rec){ return new Promise((res,rej)=>{ const tx=db.transaction('pdfs','readwrite'); tx.objectStore('pdfs').put(rec); tx.oncomplete=res; tx.onerror=rej; }); }
+    function delPdf(id){ return new Promise((res,rej)=>{ const tx=db.transaction('pdfs','readwrite'); tx.objectStore('pdfs').delete(id); tx.oncomplete=res; tx.onerror=rej; }); }
+    function allPdfs(){ return new Promise((res,rej)=>{ const tx=db.transaction('pdfs','readonly'); const req=tx.objectStore('pdfs').getAll(); req.onsuccess=()=>res(req.result||[]); req.onerror=rej; }); }
+    async function refreshPdfIndex(){
+      const all=await allPdfs(); pdfIndex={staff:{},company:[]};
+      all.forEach(r=>{ if(r.scope==='company') pdfIndex.company.push(r); else { pdfIndex.staff[r.staffId]=pdfIndex.staff[r.staffId]||[]; pdfIndex.staff[r.staffId].push(r); } });
+      renderStaffTiles(); renderCompanyDocs(); updateKPIs(); if(activeStaffId) renderStaffModalDocs();
+    }
+
+    function toggleStaffLoginSelect(){
+      const role=document.getElementById('loginRole').value;
+      const pick=document.getElementById('loginStaffPick');
+      const nameInp=document.getElementById('loginName');
+      if(role==='admin'){ pick.style.display='none'; nameInp.style.display=''; }
+      else {
+        const list=staffList.filter(s=>s.role===role);
+        pick.innerHTML=list.map(s=>`<option value="${s.id}">${s.name}</option>`).join('') || '<option value="">موظف عام</option>';
+        pick.style.display=''; nameInp.style.display='none';
+      }
+    }
+    function loginFromForm(){
+      const role=document.getElementById('loginRole').value;
+      const pin=document.getElementById('loginPin').value.trim();
+      if(role==='admin'){
+        if(pin!==cfg.pinAdmin) return alert('الرقم السري للمسؤول غير صحيح.');
+        onLoginSuccess({id:'admin',name:document.getElementById('loginName').value.trim()||'كرم (المسؤول)',role:'admin'});
+      } else {
+        const sid=document.getElementById('loginStaffPick').value;
+        const s=staffList.find(x=>x.id===sid);
+        const expected=(s&&s.pin)||cfg.pinStaff;
+        if(pin!==expected) return alert('الرقم السري للموظف غير صحيح.');
+        onLoginSuccess({id:sid||'staff',name:s?s.name:'موظف',role});
+      }
+    }
+    async function onLoginSuccess(u){
+      currentUser=u; sessionStorage.setItem('ohb_user_v45',JSON.stringify(u));
+      document.getElementById('loginView').style.display='none';
+      document.getElementById('appView').style.display='block';
+      document.getElementById('logoutBtn').style.display='';
+      document.getElementById('userBadge').textContent=`${u.name} (${u.role})`;
+      applyTheme(); changeLanguage(cfg.lang||'ar');
+      document.getElementById('pinAdmin').value=cfg.pinAdmin;
+      document.getElementById('pinStaff').value=cfg.pinStaff;
+      document.getElementById('waSetting').value=cfg.wa;
+      await openDB();
+      renderAllDepts(); populateShortageItemDropdown(); renderShortages(); renderCatalogAdmin(); renderMenuItems(); renderShiftSelects(); renderShifts(); renderAttendance();
+      renderExpCats(); renderExpenses(); renderPayrollSelect(); renderPayroll(); renderClosings();
+      await refreshPdfIndex();
+      applyRoleAccess(u);
+      check1AMReminder();
+      setInterval(check1AMReminder,60000);
+    }
+    function logoutUser(){ sessionStorage.removeItem('ohb_user_v45'); location.reload(); }
+    function ohbResetSessionUI(){ sessionStorage.clear(); location.reload(); }
+    function canAccess(u,t){ return Boolean(u&&u.role&&(ROLE_PERMISSIONS[u.role]||[]).includes(t)); }
+    function applyRoleAccess(u){
+      document.querySelectorAll('[data-tab]').forEach(b=>b.style.display=canAccess(u,b.dataset.tab)?'':'none');
+      document.querySelectorAll('.admin-only').forEach(el=>{ if(el.tagName!=='SECTION') el.style.display=u.role==='admin'?'':'none'; });
+      const sc=document.getElementById('staffShiftCard');
+      if(u.role!=='admin'){
+        sc.style.display='block';
+        const today=new Date().toISOString().slice(0,10);
+        const pub=shifts.find(x=>x.date===today && x.published && (x.staffId===u.id || x.role===u.role));
+        document.getElementById('staffShiftInfo').textContent=pub?`${today}: ${pub.name} — ${pub.shiftType}`:'لا توجد وردية منشورة لك اليوم.';
+      } else sc.style.display='none';
+      const sd=document.getElementById('shortageDept');
+      if(sd){ sd.value = u.role==='admin' ? 'all' : u.role; sd.disabled = (u.role!=='admin'); }
+      populateShortageItemDropdown();
+      openProtectedTab(u.role==='admin'?'closing':u.role);
+    }
+    function openProtectedTab(t){
+      if(!canAccess(currentUser,t)){ alert('غير مصرح لك بالوصول إلى هذا القسم.'); return false; }
+      document.querySelectorAll('section[data-view]').forEach(s=>s.style.display=(canAccess(currentUser,s.dataset.view)&&s.dataset.view===t)?'block':'none');
+      document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+      return true;
+    }
+
+    function renderMenuItems(){
+      const el = document.getElementById('menuItemsTable');
+      if(!el) return;
+      el.innerHTML = `<table><thead><tr><th>Menu Item</th><th>Ingredients</th><th>Source</th></tr></thead><tbody>${
+        MENU_ITEMS.map(m=>`<tr><td><b>${trItem(m.name)}</b> <small style='color:var(--muted)'>(${m.name})</small></td><td>${m.ingredients}</td><td><span class="badge">${m.source||'-'}</span></td></tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    function renderAllDepts(){
+      ['barista','bakery','kitchen'].forEach(dept=>{
+        const rows=(catalog[dept]||[]).map(it=>{
+          const c=(counts[dept]&&counts[dept][it.name])||{open:0,recv:0,close:0};
+          const waste=Math.max(0,(+c.open||0)+(+c.recv||0)-(+c.close||0));
+          const order=Math.max(0,(+it.min||0)-(+c.close||0));
+          return `<tr><td>${trItem(it.name)} <small style='color:var(--muted)'>(${it.name})</small></td><td>${trUnit(it.unit)}</td><td>${it.min||0}</td>
+            <td><input type="number" data-dept="${dept}" data-name="${it.name}" data-f="open" value="${c.open}" style="width:72px;" /></td>
+            <td><input type="number" data-dept="${dept}" data-name="${it.name}" data-f="recv" value="${c.recv}" style="width:72px;" /></td>
+            <td><input type="number" data-dept="${dept}" data-name="${it.name}" data-f="close" value="${c.close}" style="width:72px;" /></td>
+            <td><b>${waste}</b></td><td><span class="badge ${order>0?'red':'ok'}">${order}</span></td></tr>`;
+        }).join('');
+        document.getElementById('dept_'+dept).innerHTML=`<table><thead><tr><th>الخامة</th><th>الوحدة</th><th>الحد</th><th>افتتاحي</th><th>مستلم</th><th>متبقي</th><th>هدر</th><th>طلب</th></tr></thead><tbody>${rows}</tbody></table>`;
+      });
+    }
+    function saveDeptCounts(dept){
+      let hasShortage=false; counts[dept]=counts[dept]||{};
+      document.querySelectorAll(`input[data-dept="${dept}"]`).forEach(inp=>{
+        counts[dept][inp.dataset.name]=counts[dept][inp.dataset.name]||{open:0,recv:0,close:0};
+        counts[dept][inp.dataset.name][inp.dataset.f]=+inp.value||0;
+      });
+      (catalog[dept]||[]).forEach(it=>{
+        const c=counts[dept][it.name]||{close:0};
+        if((+it.min||0)-(+c.close||0)>0) hasShortage=true;
+      });
+      saveAll(); renderAllDepts(); updateKPIs();
+      if(hasShortage && cfg.alShortage) playAlertSound();
+      alert(hasShortage?'تم الحفظ — يوجد نواقص في القسم!':'تم حفظ الجرد بنجاح.');
+    }
+    function sendShortageOrder(dept,label){
+      saveDeptCounts(dept);
+      const lines=(catalog[dept]||[]).map(it=>{
+        const c=(counts[dept]&&counts[dept][it.name])||{close:0};
+        const order=Math.max(0,(+it.min||0)-(+c.close||0));
+        return order>0?`- ${it.name}: مطلوب ${order} ${it.unit} (متبقي ${c.close})`:null;
+      }).filter(Boolean);
+      const msg=`One Hour Bakery LLC.SP\nطلب نواقص — ${label}\n${lines.join('\n')||'لا توجد نواقص حالياً'}`;
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
+    }
+
+    function getShortageSelectableItems(){
+      const selDept = document.getElementById('shortageDept')?.value || 'all';
+      const roleDept = ['barista','bakery','kitchen'].includes(currentUser?.role) ? currentUser.role : null;
+      const depts = roleDept ? [roleDept] : (selDept === 'all' ? ['barista','bakery','kitchen'] : [selDept]);
+      const items = [];
+      depts.forEach(d => {
+        (catalog[d] || []).forEach(it => items.push({ dept: d, name: it.name, unit: it.unit, min: +it.min || 0 }));
+      });
+      return items;
+    }
+    function populateShortageItemDropdown(preferredDept, preferredName){
+      const sel = document.getElementById('shName');
+      if(!sel) return;
+      const items = getShortageSelectableItems();
+      if(!items.length){
+        sel.innerHTML = '<option value="">لا توجد خامات في القائمة</option>';
+        return;
+      }
+      sel.innerHTML = items.map((it, idx) =>
+        `<option value="${idx}" data-dept="${it.dept}" data-name="${it.name}">${trItem(it.name)} (${it.name}) — ${it.dept}</option>`
+      ).join('');
+      let matchIdx = 0;
+      if(preferredName){
+        const found = items.findIndex(x => x.name === preferredName && (!preferredDept || x.dept === preferredDept));
+        if(found >= 0) matchIdx = found;
+      }
+      sel.selectedIndex = matchIdx;
+      onShortageItemSelect();
+    }
+    function onShortageDeptChange(){
+      populateShortageItemDropdown();
+      renderShortages();
+    }
+    function onShortageItemSelect(){
+      const sel = document.getElementById('shName');
+      const items = getShortageSelectableItems();
+      const it = items[+(sel?.value || 0)];
+      if(!it) return;
+      document.getElementById('shUnit').value = it.unit || 'unit';
+      document.getElementById('shMin').value = it.min || 0;
+    }
+
+    function addShortageItem(){
+      const items = getShortageSelectableItems();
+      const idx = +(document.getElementById('shName')?.value ?? -1);
+      const picked = items[idx];
+      if(!picked) return alert('يرجى اختيار خامة من القائمة المحددة مسبقاً.');
+      const avail = +document.getElementById('shAvail').value || 0;
+      const existing = shortages.find(x => x.dept === picked.dept && x.name === picked.name);
+      if(existing){
+        existing.avail = avail;
+        existing.min = picked.min;
+        existing.unit = picked.unit;
+      } else {
+        shortages.push({ dept: picked.dept, name: picked.name, unit: picked.unit, min: picked.min, avail });
+      }
+      document.getElementById('shAvail').value = '';
+      saveAll();
+      renderShortages();
+    }
+    function updateShortageAvail(idx,val){ shortages[idx].avail=+val||0; saveAll(); renderShortages(); }
+    function renderShortages(){
+      const filter=document.getElementById('shortageDept')?.value||'all';
+      const role=currentUser?.role;
+      const rows=shortages.map((it,idx)=>{
+        if(role!=='admin' && ['barista','bakery','kitchen'].includes(role) && it.dept!==role) return '';
+        if(filter!=='all' && it.dept!==filter) return '';
+        const need=Math.max(0,it.min-it.avail);
+        return `<tr><td>${it.dept}</td><td>${trItem(it.name)} <small style='color:var(--muted)'>(${it.name})</small></td><td>${trUnit(it.unit)}</td><td>${it.min}</td>
+          <td><input type="number" value="${it.avail}" style="width:80px;" onchange="updateShortageAvail(${idx},this.value)" /></td>
+          <td><span class="badge ${need>0?'red':'ok'}">${need}</span></td></tr>`;
+      }).join('');
+      document.getElementById('shortagesTable').innerHTML=`<table><thead><tr><th>Dept</th><th>Item</th><th>Unit</th><th>Min</th><th>Avail</th><th>Order</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+    function sendShortagesWhatsApp(){
+      const filter=document.getElementById('shortageDept')?.value||'all';
+      const lines=shortages.filter(i=>filter==='all'||i.dept===filter)
+        .map(i=>({...i,need:Math.max(0,i.min-i.avail)})).filter(i=>i.need>0)
+        .map(i=>`- [${i.dept}] ${i.name}: ${i.need} ${i.unit} (avail: ${i.avail})`);
+      const msg=`One Hour Bakery LLC.SP\nShortage Order:\n${lines.join('\n')||'No shortages'}`;
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
+    }
+
+    function addCatalogItem(){
+      const dept=document.getElementById('newItemDept').value, name=document.getElementById('newItemName').value.trim(), unit=document.getElementById('newItemUnit').value.trim()||'وحدة', min=+document.getElementById('newItemMin').value||0;
+      if(!name) return; catalog[dept].push({name,unit,min}); document.getElementById('newItemName').value=''; saveAll(); renderAllDepts(); renderCatalogAdmin();
+    }
+    function removeCatalogItem(d,i){ catalog[d].splice(i,1); saveAll(); renderAllDepts(); renderCatalogAdmin(); }
+    function renderCatalogAdmin(){
+      const lbl={barista:'الباريستا',bakery:'المخبز',kitchen:'المطبخ'};
+      document.getElementById('catalogList').innerHTML=['barista','bakery','kitchen'].map(d=>`<h4>${lbl[d]}</h4><table><tbody>${(catalog[d]||[]).map((x,i)=>`<tr><td>${x.name}</td><td>${x.unit}</td><td>حد: ${x.min||0}</td><td><button class="danger" onclick="removeCatalogItem('${d}',${i})">حذف</button></td></tr>`).join('')}</tbody></table>`).join('');
+    }
+
+    function renderShiftSelects(){
+      document.getElementById('shiftStaff').innerHTML=staffList.map(s=>`<option value="${s.id}">${s.name} (${s.role})</option>`).join('');
+      document.getElementById('shiftDate').value=new Date().toISOString().slice(0,10);
+    }
+    function addShift(){
+      const date=document.getElementById('shiftDate').value||new Date().toISOString().slice(0,10);
+      const staffId=document.getElementById('shiftStaff').value, s=staffList.find(x=>x.id===staffId);
+      const shiftType=document.getElementById('shiftType').value, note=document.getElementById('shiftNote').value.trim();
+      if(!s) return;
+      shifts.push({id:Date.now(),date,staffId,name:s.name,role:s.role,shiftType,note,published:false});
+      document.getElementById('shiftNote').value=''; saveAll(); renderShifts(); playAlertSound();
+    }
+    function publishShiftsForToday(){
+      const date=document.getElementById('shiftDate').value||new Date().toISOString().slice(0,10);
+      shifts.forEach(s=>{ if(s.date===date) s.published=true; });
+      saveAll(); renderShifts(); alert('تم نشر جدول اليوم للموظفين.');
+    }
+    function renderShifts(){
+      document.getElementById('shiftsTable').innerHTML=shifts.length?`<table><thead><tr><th>Date</th><th>Staff</th><th>Shift</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+        shifts.map((x,i)=>`<tr><td>${x.date}</td><td>${x.name}</td><td>${x.shiftType}</td><td><span class="badge ${x.published?'ok':''}">${x.published?'Published':'Draft'}</span></td>
+        <td><button class="wa" onclick="sendSingleShiftWA(${i})">WhatsApp</button> <button class="danger" onclick="shifts.splice(${i},1);saveAll();renderShifts();">حذف</button></td></tr>`).join('')
+      }</tbody></table>`:'<p>لا توجد ورديات مجدولة.</p>';
+    }
+    function sendSingleShiftWA(i){
+      const x=shifts[i];
+      const msg=`One Hour Bakery LLC.SP\n${x.name} — ${x.date}\nShift: ${x.shiftType}${x.note?'\nNote: '+x.note:''}`;
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
+    }
+    function sendDailyShiftSummaryWA(){
+      const date=document.getElementById('shiftDate').value||new Date().toISOString().slice(0,10);
+      const lines=shifts.filter(x=>x.date===date).map(x=>`- ${x.name} (${x.role}): ${x.shiftType}`);
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(date+'\n'+lines.join('\n'))}`,'_blank');
+    }
+    function markAttendance(type){
+      const now=new Date(), date=now.toISOString().slice(0,10), time=now.toLocaleTimeString();
+      let row=attendance.find(a=>a.date===date && a.role===currentUser.role && !a.checkOut);
+      if(type==='in'){
+        if(!row) attendance.push({date,role:currentUser.role,name:currentUser.name,checkIn:time,checkOut:''});
+      } else {
+        if(row) row.checkOut=time;
+        else attendance.push({date,role:currentUser.role,name:currentUser.name,checkIn:'-',checkOut:time});
+      }
+      saveAll(); renderAttendance();
+      if(cfg.alAttendance) playAlertSound();
+      alert(type==='in'?'تم تسجيل الحضور.':'تم تسجيل الانصراف.');
+    }
+    function renderAttendance(){
+      document.getElementById('attendanceTable').innerHTML=attendance.length?`<table><thead><tr><th>Date</th><th>Staff</th><th>In</th><th>Out</th></tr></thead><tbody>${
+        attendance.slice(-20).reverse().map(a=>`<tr><td>${a.date}</td><td>${a.name}</td><td>${a.checkIn||'-'}</td><td>${a.checkOut||'-'}</td></tr>`).join('')
+      }</tbody></table>`:'<p>لا توجد سجلات حضور/انصراف بعد.</p>';
+    }
+
+    function isExp(s){ return s && new Date(s) < new Date(new Date().toDateString()); }
+    function isNearExp(s){ if(!s) return false; const d=(new Date(s)-new Date(new Date().toDateString()))/86400000; return d>=0 && d<=30; }
+    function staffIssues(id){
+      const docs=pdfIndex.staff[id]||[], present=new Set(docs.map(d=>d.category));
+      return {missing:REQUIRED_UAE_DOCS.filter(r=>!present.has(r)),expired:docs.filter(d=>isExp(d.expiry)).map(d=>d.category),near:docs.filter(d=>isNearExp(d.expiry)).length,count:docs.length};
+    }
+    function addStaffMember(){
+      const name=document.getElementById('staffNameInput').value.trim(), role=document.getElementById('staffRoleInput').value, pin=document.getElementById('staffPinInput').value.trim()||cfg.pinStaff;
+      if(!name) return; staffList.push({id:'s_'+Date.now(),name,role,pin,photo:''});
+      document.getElementById('staffNameInput').value=''; document.getElementById('staffPinInput').value='';
+      saveAll(); renderStaffTiles(); renderPayrollSelect(); renderShiftSelects(); updateKPIs();
+    }
+    function renderStaffTiles(){
+      document.getElementById('staffTiles').innerHTML=staffList.map(s=>{
+        const info=staffIssues(s.id), bad=info.missing.length+info.expired.length;
+        const avatar=s.photo?`<img src="${s.photo}" alt="${s.name}" />`:s.name.slice(0,2);
+        return `<div class="staff-tile ${bad?'alert':''}" onclick="openStaffModal('${s.id}')">
+          <div class="avatar">${avatar}</div><strong>${s.name}</strong>
+          <div style="font-size:12px;color:var(--muted);margin:3px 0;">${s.role} | PIN: ••••</div>
+          <span class="badge ${bad?'red':'ok'}">${bad?`تنبيه (${bad})`:`مكتمل (${info.count} PDF)`}</span>
+        </div>`;
+      }).join('');
+    }
+    function openStaffModal(id){
+      activeStaffId=id; const s=staffList.find(x=>x.id===id);
+      document.getElementById('modalStaffTitle').textContent=`ملفات PDF — ${s.name}`;
+      document.getElementById('modalStaffPin').value=s.pin||cfg.pinStaff;
+      document.getElementById('staffModal').style.display='flex';
+      renderStaffModalDocs();
+    }
+    function closeStaffModal(){ activeStaffId=null; document.getElementById('staffModal').style.display='none'; }
+    function uploadStaffPhoto(inp){
+      const f=inp.files[0]; if(!f) return;
+      const r=new FileReader(); r.onload=()=>{ const s=staffList.find(x=>x.id===activeStaffId); if(s){ s.photo=r.result; saveAll(); renderStaffTiles(); } }; r.readAsDataURL(f);
+    }
+    function updateStaffPin(){
+      const s=staffList.find(x=>x.id===activeStaffId);
+      if(s){ s.pin=document.getElementById('modalStaffPin').value.trim()||cfg.pinStaff; saveAll(); alert('تم تحديث PIN.'); }
+    }
+    async function uploadStaffPdf(){
+      const f=document.getElementById('staffDocFile').files[0]; if(!f||f.type!=='application/pdf') return alert('اختر PDF.');
+      await putPdf({id:'st_'+Date.now(),scope:'staff',staffId:activeStaffId,category:document.getElementById('staffDocCategory').value,expiry:document.getElementById('staffDocExpiry').value||'',fileName:f.name,buffer:await f.arrayBuffer()});
+      document.getElementById('staffDocFile').value=''; await refreshPdfIndex();
+    }
+    function renderStaffModalDocs(){
+      const docs=pdfIndex.staff[activeStaffId]||[];
+      document.getElementById('modalStaffDocsList').innerHTML=docs.length?`<table><tbody>${docs.map(d=>`<tr><td>${d.category}</td><td>${d.expiry||'-'} ${isExp(d.expiry)?'<span class="badge red">منتهي</span>':isNearExp(d.expiry)?'<span class="badge warn">قريب</span>':''}</td><td>${d.fileName}</td><td><button onclick="previewPdf('${d.id}')">معاينة</button> <button class="danger" onclick="removePdf('${d.id}')">حذف</button></td></tr>`).join('')}</tbody></table>`:'<p>لا توجد ملفات.</p>';
+    }
+    async function uploadCompanyPdf(){
+      const f=document.getElementById('companyDocFile').files[0]; if(!f||f.type!=='application/pdf') return alert('اختر PDF.');
+      await putPdf({id:'co_'+Date.now(),scope:'company',category:document.getElementById('companyDocType').value,expiry:document.getElementById('companyDocExpiry').value||'',fileName:f.name,buffer:await f.arrayBuffer()});
+      document.getElementById('companyDocFile').value=''; await refreshPdfIndex();
+    }
+    function renderCompanyDocs(){
+      const docs=pdfIndex.company||[];
+      document.getElementById('companyDocsTable').innerHTML=docs.length?`<table><tbody>${docs.map(d=>`<tr><td>${d.category}</td><td>${d.expiry||'-'} ${isExp(d.expiry)?'<span class="badge red">منتهي</span>':isNearExp(d.expiry)?'<span class="badge warn">قريب</span>':''}</td><td>${d.fileName}</td><td><button onclick="previewPdf('${d.id}')">معاينة</button> <button class="danger" onclick="removePdf('${d.id}')">حذف</button></td></tr>`).join('')}</tbody></table>`:'<p>لا توجد مستندات.</p>';
+    }
+    async function previewPdf(id){ const r=(await allPdfs()).find(x=>x.id===id); if(r) window.open(URL.createObjectURL(new Blob([r.buffer],{type:'application/pdf'})),'_blank'); }
+    async function removePdf(id){ await delPdf(id); await refreshPdfIndex(); }
+
+    function normalizeExpCats(){
+      if(Array.isArray(expCats)) return;
+      const out=[];
+      Object.values(expCats||{}).forEach(arr=>{
+        (arr||[]).forEach(n=>out.push({code:'',name:String(n)}));
+      });
+      expCats = out.length ? out : [{code:'',name:'إيجار'},{code:'',name:'خامات'}];
+    }
+    function addExpenseCategory(){
+      normalizeExpCats();
+      const code=document.getElementById('expCatCode').value.trim();
+      const name=document.getElementById('expCatName').value.trim();
+      if(!name) return alert('اكتب اسم البند');
+      expCats.push({code,name});
+      document.getElementById('expCatCode').value='';
+      document.getElementById('expCatName').value='';
+      saveAll(); renderExpCats();
+    }
+    function syncExpCodeFromCat(){
+      normalizeExpCats();
+      const selName=document.getElementById('expCategory').value;
+      const found=expCats.find(x=>x.name===selName);
+      if(found && found.code) document.getElementById('expCustomCode').value=found.code;
+    }
+    function renderExpCats(){
+      normalizeExpCats();
+      const sel=document.getElementById('expCategory');
+      if(sel) sel.innerHTML=expCats.map(c=>`<option value="${c.name}">${c.code?c.code+' - ':''}${c.name}</option>`).join('');
+      const list=document.getElementById('expCatsList');
+      if(list) list.innerHTML=expCats.map((c,i)=>`<span class="badge" style="margin:2px;">${c.code?c.code+': ':''}${c.name} <a href="#" onclick="event.preventDefault();expCats.splice(${i},1);saveAll();renderExpCats();" style="color:var(--danger);text-decoration:none;margin-inline-start:4px;">×</a></span>`).join('');
+    }
+    function addExpenseEntry(){
+      normalizeExpCats();
+      const code=document.getElementById('expCustomCode').value.trim();
+      const cat=document.getElementById('expCategory').value||'عام';
+      const kind=(document.getElementById('expKindLabel').value.trim()||'غير محدد');
+      const amt=+document.getElementById('expAmount').value||0;
+      const date=document.getElementById('expDate').value||new Date().toISOString().slice(0,10);
+      if(amt<=0) return alert('أدخل مبلغاً صحيحاً');
+      expenses.push({id:Date.now(),code,kind,cat,amt,date});
+      document.getElementById('expAmount').value='';
+      saveAll(); renderExpenses(); renderClosings();
+    }
+    function renderExpenses(){
+      const total=expenses.reduce((a,b)=>a+(+b.amt||0),0);
+      document.getElementById('expensesTable').innerHTML=`<table><thead><tr><th>التاريخ</th><th>الرقم/الرمز</th><th>البند</th><th>النوع</th><th>المبلغ</th><th>حذف</th></tr></thead><tbody>${
+        expenses.map((e,i)=>`<tr><td>${e.date}</td><td>${e.code||'-'}</td><td>${e.cat}</td><td>${e.kind||'-'}</td><td><b>${e.amt} AED</b></td><td><button class="danger" onclick="expenses.splice(${i},1);saveAll();renderExpenses();renderClosings();">×</button></td></tr>`).join('')
+      }</tbody></table><div style="margin-top:8px;font-weight:700;">الإجمالي: ${total} AED</div>`;
+    }
+    function renderPayrollSelect(){}
+    function calcBulkPayrollNet(staffId){
+      const mDays=+document.getElementById('payBulkMonthDays')?.value||30;
+      const base=+(document.querySelector(`.pay-base[data-id="${staffId}"]`)?.value||0);
+      const worked=+(document.querySelector(`.pay-worked[data-id="${staffId}"]`)?.value||0);
+      const ot=+(document.querySelector(`.pay-ot[data-id="${staffId}"]`)?.value||0);
+      const adv=+(document.querySelector(`.pay-adv[data-id="${staffId}"]`)?.value||0);
+      return Math.round(((base/mDays)*worked)+ot-adv);
+    }
+    function recalcBulkPayrollRow(staffId){
+      const net=calcBulkPayrollNet(staffId);
+      const el=document.querySelector(`.pay-net[data-id="${staffId}"]`);
+      if(el) el.textContent=`${net} AED`;
+      updateBulkPayrollTotal();
+    }
+    function updateBulkPayrollTotal(){
+      let sum=0;
+      staffList.forEach(s=> sum+=calcBulkPayrollNet(s.id));
+      const t=document.getElementById('payBulkTotal');
+      if(t) t.textContent=`${sum} AED`;
+    }
+    function saveAllPayrollRows(){
+      const mDays=+document.getElementById('payBulkMonthDays')?.value||30;
+      const monthKey=new Date().toISOString().slice(0,7);
+      payroll = payroll.filter(p=>p.month!==monthKey);
+      staffList.forEach(s=>{
+        const base=+(document.querySelector(`.pay-base[data-id="${s.id}"]`)?.value||0);
+        const worked=+(document.querySelector(`.pay-worked[data-id="${s.id}"]`)?.value||0);
+        const ot=+(document.querySelector(`.pay-ot[data-id="${s.id}"]`)?.value||0);
+        const adv=+(document.querySelector(`.pay-adv[data-id="${s.id}"]`)?.value||0);
+        const net=Math.round(((base/mDays)*worked)+ot-adv);
+        payroll.push({id:s.id,month:monthKey,name:s.name,role:s.role,base,worked,mDays,ot,adv,net});
+      });
+      saveAll(); updateKPIs(); alert('تم حفظ رواتب جميع الموظفين.');
+    }
+    function renderPayroll(){
+      const monthKey=new Date().toISOString().slice(0,7);
+      const rows=staffList.map(s=>{
+        const prev=payroll.find(p=>p.id===s.id && p.month===monthKey) || payroll.find(p=>p.name===s.name) || {base:0,worked:0,ot:0,adv:0,net:0};
+        return `<tr>
+          <td><b>${s.name}</b> <span class="badge">${s.role}</span></td>
+          <td><input type="number" class="pay-base" data-id="${s.id}" value="${prev.base||0}" style="width:105px;" oninput="recalcBulkPayrollRow('${s.id}')" /></td>
+          <td><input type="number" class="pay-worked" data-id="${s.id}" value="${prev.worked||0}" style="width:85px;" oninput="recalcBulkPayrollRow('${s.id}')" /></td>
+          <td><input type="number" class="pay-ot" data-id="${s.id}" value="${prev.ot||0}" style="width:85px;" oninput="recalcBulkPayrollRow('${s.id}')" /></td>
+          <td><input type="number" class="pay-adv" data-id="${s.id}" value="${prev.adv||0}" style="width:85px;" oninput="recalcBulkPayrollRow('${s.id}')" /></td>
+          <td><b class="pay-net" data-id="${s.id}">${prev.net||0} AED</b></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('payrollTable').innerHTML=`<table><thead><tr><th>الموظف</th><th>الأساسي</th><th>أيام العمل</th><th>إضافي</th><th>سلف</th><th>الصافي</th></tr></thead><tbody>${rows}</tbody></table>
+      <div style="margin-top:10px;font-size:16px;font-weight:700;">إجمالي رواتب جميع الموظفين: <span id="payBulkTotal">0 AED</span></div>`;
+      updateBulkPayrollTotal();
+    }
+    function sendPayrollWA(){
+      const mDays=+document.getElementById('payBulkMonthDays')?.value||30;
+      const lines=staffList.map(s=>`- ${s.name}: ${calcBulkPayrollNet(s.id)} AED`);
+      const msg=`One Hour Bakery LLC.SP\nملخص الرواتب (${mDays} يوم):\n${lines.join('\n')}`;
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
+    }
+    function saveClosing(){
+      const date=document.getElementById('closeDate').value||new Date().toISOString().slice(0,10);
+      const cash=+document.getElementById('closeCash').value||0, card=+document.getElementById('closeCard').value||0;
+      closings.push({date,cash,card,total:cash+card}); saveAll(); renderClosings();
+    }
+    function renderClosings(){
+      const now=new Date().toISOString().slice(0,7), yr=new Date().toISOString().slice(0,4);
+      const salesAll=closings.reduce((a,b)=>a+b.total,0), salesMonth=closings.filter(c=>c.date.startsWith(now)).reduce((a,b)=>a+b.total,0), salesYear=closings.filter(c=>c.date.startsWith(yr)).reduce((a,b)=>a+b.total,0);
+      const expAll=expenses.reduce((a,b)=>a+b.amt,0);
+      document.getElementById('closingSummary').innerHTML=`<div class="kpi"><span>All</span><b>${salesAll}</b></div><div class="kpi"><span>Month</span><b>${salesMonth}</b></div><div class="kpi"><span>Year</span><b>${salesYear}</b></div><div class="kpi"><span>Net</span><b>${salesYear-expAll}</b></div>`;
+      document.getElementById('closingTable').innerHTML=`<table><tbody>${closings.map(c=>`<tr><td>${c.date}</td><td>${c.cash}</td><td>${c.card}</td><td><b>${c.total}</b></td></tr>`).join('')}</tbody></table>`;
+    }
+    function ohbSendSummaryWA(){
+      const totalExp=expenses.reduce((a,b)=>a+(+b.amt||0),0);
+      const totalSales=closings.reduce((a,b)=>a+(+b.total||0),0);
+      const msg=`One Hour Bakery LLC.SP\nإجمالي المبيعات: ${totalSales} AED\nإجمالي المصاريف: ${totalExp} AED\nالصافي: ${totalSales-totalExp} AED`;
+      window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(msg)}`,'_blank');
+    }
+
+    async function generateSmartAIReport(){
+      const today = new Date();
+      const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+      const shLines = shortages
+        .map(i => ({ ...i, need: Math.max(0, (+i.min || 0) - (+i.avail || 0)) }))
+        .filter(i => i.need > 0)
+        .map(i => `• [${i.dept}] ${i.name}: مطلوب ${i.need} ${i.unit} (متوفر ${i.avail})`);
+
+      const wasteLines = [];
+      ['barista', 'bakery', 'kitchen'].forEach(dept => {
+        (catalog[dept] || []).forEach(it => {
+          const c = (counts[dept] && counts[dept][it.name]) || { open: 0, recv: 0, close: 0 };
+          const waste = Math.max(0, (+c.open || 0) + (+c.recv || 0) - (+c.close || 0));
+          if (waste > 0) wasteLines.push(`• [${dept}] ${it.name}: هدر ${waste} ${it.unit || ''}`);
+        });
+      });
+
+      const expiryLines = [];
+      try {
+        const allDocs = await allPdfs();
+        allDocs.forEach(d => {
+          if (!d.expiry) return;
+          const diffDays = Math.ceil((new Date(d.expiry) - startOfToday) / 86400000);
+          const owner = d.scope === 'company' ? 'الشركة' : (staffList.find(s => s.id === d.staffId)?.name || 'موظف');
+          if (diffDays < 0) expiryLines.push(`• [منتهي] ${owner} — ${d.category} (${d.expiry})`);
+          else if (diffDays <= 30) expiryLines.push(`• [خلال ${diffDays} يوم] ${owner} — ${d.category} (${d.expiry})`);
+        });
+      } catch (e) {
+        expiryLines.push('• تعذر قراءة مستندات PDF المحلية.');
+      }
+
+      const totalExp = expenses.reduce((a, b) => a + (+b.amt || 0), 0);
+      const byKind = {};
+      expenses.forEach(e => {
+        const k = e.kind || 'غير محدد';
+        byKind[k] = (byKind[k] || 0) + (+e.amt || 0);
+      });
+      const expBreakdown = Object.entries(byKind).map(([k, v]) => `  - ${k}: ${v} AED`).join('\n');
+
+      const report = [
+        `📊 تقرير الذكاء الاصطناعي — One Hour Bakery LLC.SP (${today.toISOString().slice(0, 10)})`,
+        ``,
+        `1) النواقص (${shLines.length}):`,
+        shLines.length ? shLines.join('\n') : '• لا توجد نواقص مسجلة.',
+        ``,
+        `2) الهدر (${wasteLines.length}):`,
+        wasteLines.length ? wasteLines.join('\n') : '• لا يوجد هدر مسجل في الجرد.',
+        ``,
+        `3) المستندات القريبة من الانتهاء / المنتهية (${expiryLines.length}):`,
+        expiryLines.length ? expiryLines.join('\n') : '• لا توجد وثائق منتهية أو خلال 30 يوماً.',
+        ``,
+        `4) المصاريف: إجمالي ${totalExp} AED`,
+        expBreakdown || '  - لا توجد مصاريف مسجلة.'
+      ].join('\n');
+
+      document.getElementById('aiReportBox').textContent = report;
+    }
+    function exportAIReportTxt(){
+      const text = document.getElementById('aiReportBox').textContent || '';
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ohb_ai_report_${new Date().toISOString().slice(0,10)}.txt`;
+      a.click();
+    }
+    function printAIReport(){
+      const text = document.getElementById('aiReportBox').textContent || '';
+      const w = window.open('', '_blank');
+      const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      w.document.write('<html dir="rtl"><body style="font-family:Tahoma,sans-serif;white-space:pre-line;padding:24px;line-height:1.8;">' + safe + '</body></html>');
+      w.document.close();
+      w.print();
+    }
+    function sendAIReportWA(){ window.open(`https://api.whatsapp.com/send?phone=${cfg.wa||'971589030148'}&text=${encodeURIComponent(document.getElementById('aiReportBox').textContent)}`,'_blank'); }
+    function saveAIKey(){ cfg.aiKey=document.getElementById('aiApiKey').value.trim(); saveAll(); alert('Saved'); }
+    async function askExternalAI(){
+      const q=document.getElementById('aiPrompt').value.trim(); if(!q) return;
+      const out=document.getElementById('aiChatOut'); out.style.display='block';
+      if(!cfg.aiKey){ out.textContent='أدخل Gemini API Key أولاً.'; return; }
+      out.textContent='...';
+      try{
+        const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${cfg.aiKey}`,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({contents:[{parts:[{text:`One Hour Bakery LLC.SP assistant: ${q}`}]}]})
+        });
+        const data=await res.json();
+        out.textContent=data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response';
+      }catch(e){ out.textContent=e.message; }
+    }
+
+    function saveSecuritySettings(){ cfg.pinAdmin=document.getElementById('pinAdmin').value.trim()||'1234'; cfg.pinStaff=document.getElementById('pinStaff').value.trim()||'1111'; cfg.wa=document.getElementById('waSetting').value.trim()||'971589030148'; saveAll(); alert('Saved'); }
+    function exportBackupJson(){ const blob=new Blob([JSON.stringify({catalog,counts,shortages,staffList,expCats,expenses,payroll,closings,shifts,attendance,cfg},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ohb_backup_v42.json'; a.click(); }
+    function importBackupJson(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const d=JSON.parse(r.result); catalog=d.catalog||catalog; counts=d.counts||counts; shortages=d.shortages||shortages; staffList=d.staffList||staffList; expCats=d.expCats||expCats; expenses=d.expenses||expenses; payroll=d.payroll||payroll; closings=d.closings||closings; shifts=d.shifts||shifts; attendance=d.attendance||attendance; cfg=d.cfg||cfg; saveAll(); location.reload(); }; r.readAsText(f); }
+    function updateKPIs(){
+      let sp=0,al=0,near=0;
+      staffList.forEach(s=>{ const i=staffIssues(s.id); sp+=i.count; al+=i.missing.length+i.expired.length; near+=i.near; });
+      al+=(pdfIndex.company||[]).filter(d=>isExp(d.expiry)).length;
+      near+=(pdfIndex.company||[]).filter(d=>isNearExp(d.expiry)).length;
+      document.getElementById('kpiStaff').textContent=staffList.length;
+      document.getElementById('kpiStaffPdf').textContent=sp;
+      document.getElementById('kpiCompanyPdf').textContent=(pdfIndex.company||[]).length;
+      document.getElementById('kpiPayroll').textContent=payroll.reduce((a,b)=>a+(+b.net||0),0);
+      document.getElementById('kpiNear').textContent=near;
+      document.getElementById('kpiAlerts').textContent=al;
+      if((al>0||near>0)&&cfg.alExpiry) playAlertSound();
+    }
+    function exportClosingCsv(){
+      const rows = [['Date','Cash','Card','Total']].concat(closings.map(c=>[c.date,c.cash,c.card,c.total]));
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ohb_closing_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    window.addEventListener('error', (e) => {
+      const b = document.getElementById('reminderBanner');
+      if (b) { b.style.display = 'block'; b.textContent = 'تنبيه تقني: ' + (e.message || 'حدث خطأ في السكربت'); }
+      console.error('OHB Error:', e.message);
+    });
+    window.addEventListener('DOMContentLoaded',()=>{
+      applyTheme(); changeLanguage(cfg.lang||'ar'); toggleStaffLoginSelect();
+      const s=sessionStorage.getItem('ohb_user_v45');
+      if(s) onLoginSuccess(JSON.parse(s));
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
