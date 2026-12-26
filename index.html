@@ -1245,3 +1245,30 @@
   </script>
 </body>
 </html>
+<!-- Firebase App & Firestore SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDiorbaDLtdGTkqfNmHCjmWSIXSmNwla50",
+    authDomain: "one-hour-bakery.firebaseapp.com",
+    projectId: "one-hour-bakery",
+    storageBucket: "one-hour-bakery.firebasestorage.app",
+    messagingSenderId: "994921383396",
+    appId: "1:994921383396:web:7ca74036ac8ad6ceae33f1",
+    measurementId: "G-P5KFC5676V"
+  };
+
+  // تهيئة Firebase وقاعدة البيانات Firestore
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // إتاحة Firestore لباقي أجزاء التطبيق
+  window.firebaseDB = db;
+  window.firebaseDoc = doc;
+  window.firebaseSetDoc = setDoc;
+  window.firebaseOnSnapshot = onSnapshot;
+  console.log("Firebase Firestore connected successfully for one-hour-bakery!");
+</script>
+</body>
