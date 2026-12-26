@@ -1270,5 +1270,53 @@
   window.firebaseSetDoc = setDoc;
   window.firebaseOnSnapshot = onSnapshot;
   console.log("Firebase Firestore connected successfully for one-hour-bakery!");
+  const OHB_CLOUD_COLLECTION = "one_hour_bakery";
+
+async function syncDocToFirestore(docId, payload) {
+  try {
+    localStorage.setItem(`ohb_${docId}`, JSON.stringify(payload));
+    if (!window.firebaseDB || !window.firebaseDoc || !window.firebaseSetDoc) return;
+    const ref = window.firebaseDoc(window.firebaseDB, OHB_CLOUD_COLLECTION, docId);
+    await window.firebaseSetDoc(
+      ref,
+      {
+        data: payload,
+        updatedAt: new Date().toISOString(),
+        branch: "Sharjah"
+      },
+      { merge: true }
+    );
+  } catch (err) {
+    console.warn("Firestore sync fallback to localStorage:", err);
+  }
+}
+
+function listenDocFromFirestore(docId, onUpdate) {
+  if (!window.firebaseDB || !window.firebaseDoc || !window.firebaseOnSnapshot) return;
+  const ref = window.firebaseDoc(window.firebaseDB, OHB_CLOUD_COLLECTION, docId);
+  return window.firebaseOnSnapshot(ref, (snap) => {
+    if (!snap.exists()) return;
+    const cloudData = snap.data()?.data;
+    if (!cloudData) return;
+    localStorage.setItem(`ohb_${docId}`, JSON.stringify(cloudData));
+    onUpdate(cloudData);
+  });
+}
+
+async function saveInventoryCloud(inventoryRecords) {
+  await syncDocToFirestore("inventory_latest", inventoryRecords);
+}
+
+async function saveAttendanceCloud(attendanceRecords) {
+  await syncDocToFirestore("attendance_latest", attendanceRecords);
+}
+
+listenDocFromFirestore("inventory_latest", (records) => {
+  if (typeof renderInventory === "function") renderInventory(records);
+});
+
+listenDocFromFirestore("attendance_latest", (records) => {
+  if (typeof renderAttendance === "function") renderAttendance(records);
+});
 </script>
 </body>
