@@ -1317,6 +1317,20 @@ listenDocFromFirestore("inventory_latest", (records) => {
 
 listenDocFromFirestore("attendance_latest", (records) => {
   if (typeof renderAttendance === "function") renderAttendance(records);
+  async function saveAuthConfigCloud(authConfig) {
+  if (!authConfig || typeof authConfig !== "object") return;
+  await syncDocToFirestore("auth_config", authConfig);
+}
+
+window.saveAuthConfigCloud = saveAuthConfigCloud;
+
+listenDocFromFirestore("auth_config", (authConfig) => {
+  if (!authConfig || typeof authConfig !== "object") return;
+  window.ohbAuthConfig = authConfig;
+  if (typeof applyAuthConfig === "function") {
+    applyAuthConfig(authConfig);
+  }
+});
 });
 </script>
 </body>
