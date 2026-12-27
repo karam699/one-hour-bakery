@@ -1317,7 +1317,9 @@ listenDocFromFirestore("inventory_latest", (records) => {
 
 listenDocFromFirestore("attendance_latest", (records) => {
   if (typeof renderAttendance === "function") renderAttendance(records);
-  async function saveAuthConfigCloud(authConfig) {
+});
+
+async function saveAuthConfigCloud(authConfig) {
   if (!authConfig || typeof authConfig !== "object") return;
   await syncDocToFirestore("auth_config", authConfig);
 }
@@ -1330,7 +1332,6 @@ listenDocFromFirestore("auth_config", (authConfig) => {
   if (typeof applyAuthConfig === "function") {
     applyAuthConfig(authConfig);
   }
-});
 });
 </script>
 </body>
