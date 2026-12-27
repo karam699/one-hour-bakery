@@ -673,17 +673,22 @@
         pick.style.display=''; nameInp.style.display='none';
       }
     }
-    function loginFromForm(){
+   function loginFromForm(){
       const role=document.getElementById('loginRole').value;
       const pin=document.getElementById('loginPin').value.trim();
+      const cloudAuth=window.ohbAuthConfig||{};
+      const adminPin=String(cloudAuth.pinAdmin||cfg.pinAdmin||'').trim();
+      const staffDefaultPin=String(cloudAuth.pinStaff||cfg.pinStaff||'').trim();
       if(role==='admin'){
-        if(pin!==cfg.pinAdmin) return alert('الرقم السري للمسؤول غير صحيح.');
+        if(pin!==adminPin) return alert('الرقم السري للمسؤول غير صحيح.');
+        cfg.pinAdmin=adminPin;
         onLoginSuccess({id:'admin',name:document.getElementById('loginName').value.trim()||'كرم (المسؤول)',role:'admin'});
       } else {
         const sid=document.getElementById('loginStaffPick').value;
         const s=staffList.find(x=>x.id===sid);
-        const expected=(s&&s.pin)||cfg.pinStaff;
+        const expected=String((s&&s.pin)||staffDefaultPin).trim();
         if(pin!==expected) return alert('الرقم السري للموظف غير صحيح.');
+        cfg.pinStaff=staffDefaultPin;
         onLoginSuccess({id:sid||'staff',name:s?s.name:'موظف',role});
       }
     }
