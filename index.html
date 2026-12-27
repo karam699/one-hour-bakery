@@ -567,6 +567,13 @@
       localStorage.setItem(K.pay,JSON.stringify(payroll)); localStorage.setItem(K.close,JSON.stringify(closings));
       localStorage.setItem(K.shifts,JSON.stringify(shifts)); localStorage.setItem(K.att,JSON.stringify(attendance));
       localStorage.setItem(K.cfg,JSON.stringify(cfg));
+      if (typeof window.saveAuthConfigCloud === "function") {
+      window.saveAuthConfigCloud({
+        pinAdmin: String((cfg && cfg.pinAdmin) || "").trim(),
+        pinStaff: String((cfg && cfg.pinStaff) || "").trim(),
+        updatedAt: new Date().toISOString()
+      });
+    }
     }
 
     function changeLanguage(lang){
@@ -1330,7 +1337,18 @@ async function saveAuthConfigCloud(authConfig) {
 }
 
 window.saveAuthConfigCloud = saveAuthConfigCloud;
-
+window.applyAuthConfig = function(authConfig) {
+  if (!authConfig || typeof authConfig !== "object") return;
+  window.ohbAuthConfig = authConfig;
+  if (typeof cfg === "object" && cfg) {
+    if (authConfig.pinAdmin !== undefined) cfg.pinAdmin = String(authConfig.pinAdmin).trim();
+    if (authConfig.pinStaff !== undefined) cfg.pinStaff = String(authConfig.pinStaff).trim();
+  }
+  const adminInput = document.getElementById("pinAdmin");
+  const staffInput = document.getElementById("pinStaff");
+  if (adminInput && cfg && cfg.pinAdmin !== undefined) adminInput.value = cfg.pinAdmin;
+  if (staffInput && cfg && cfg.pinStaff !== undefined) staffInput.value = cfg.pinStaff;
+};
 listenDocFromFirestore("auth_config", (authConfig) => {
   if (!authConfig || typeof authConfig !== "object") return;
   window.ohbAuthConfig = authConfig;
